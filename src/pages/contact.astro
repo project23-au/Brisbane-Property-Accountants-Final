@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site, url } from '@/data/site';
+import { breadcrumbSchema, localBusinessSchema } from '@/utils/schema';
+
+const title = 'Contact Brisbane Property Accountants | Infinity22';
+const description = 'Contact Infinity22 Property Accountants for Brisbane property tax, bookkeeping and investor accounting support.';
+const canonical = url('/contact/');
+---
+<BaseLayout title={title} description={description} canonical={canonical} schema={[localBusinessSchema('/contact/'), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }])]}>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1>Talk to a Brisbane property accountant.</h1>
+        <p>Send through your property accounting question and we will help you work out the right next step.</p>
+        <p><strong>Phone:</strong> <a href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a></p>
+        <p><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <form class="card form" name="contact" method="post">
+        <label>Name <input name="name" autocomplete="name" placeholder="Your name" /></label>
+        <label>Phone <input name="phone" autocomplete="tel" placeholder="Your phone number" /></label>
+        <label>Email <input name="email" type="email" autocomplete="email" placeholder="Your email address" /></label>
+        <label>Message <textarea name="message" placeholder="How can we help?"></textarea></label>
+        <button class="button" type="submit">Request Consultation</button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

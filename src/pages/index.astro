@@ -1,0 +1,656 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { processSteps, url } from '@/data/site';
+import { breadcrumbSchema, faqSchema, localBusinessSchema } from '@/utils/schema';
+import heroBackground from '@/assets/images/brisbane-property-accounting-hero-background.webp';
+import advisoryImage from '@/assets/images/specialist-accounting-matters.webp';
+import bookkeepingImage from '@/assets/images/bookkeeping-feature-portrait.webp';
+
+const title = 'Property Accountants Brisbane | Infinity22 Property Accountants';
+const description = 'Brisbane property accountants for investors, landlords and developers. Tax accounting, bookkeeping, CGT, SMSF property tax administration and portfolio structuring support.';
+const canonical = url('/');
+const serviceCards = [
+  {
+    name: 'Property Accountants Brisbane',
+    slug: 'property-accountants-brisbane',
+    image: '/images/references/homepage/property-accountants.webp',
+    width: 578,
+    height: 386
+  },
+  {
+    name: 'Tax Accountants for Property Investors',
+    slug: 'tax-accountants-property-investors',
+    image: '/images/references/homepage/tax-accountants.webp',
+    width: 513,
+    height: 383
+  },
+  {
+    name: 'Bookkeeping for Property Investors',
+    slug: 'bookkeeping-property-investors',
+    image: '/images/references/homepage/bookkeeping.webp',
+    width: 1280,
+    height: 848
+  },
+  {
+    name: 'Rental Property Tax Accountant Brisbane',
+    slug: 'rental-property-tax',
+    image: '/images/references/homepage/rental-tax.webp',
+    width: 900,
+    height: 1350
+  },
+  {
+    name: 'Property Tax Advisory',
+    slug: 'property-tax-advisory',
+    href: '/services/property-tax-advisory/',
+    image: '/images/references/homepage/cgt-property.avif',
+    width: 870,
+    height: 581
+  },
+  {
+    name: 'SMSF Property Tax Administration',
+    slug: 'smsf-property-accounting',
+    image: '/images/references/homepage/smsf-property.webp',
+    width: 1100,
+    height: 734
+  },
+  {
+    name: 'Property Development Accounting',
+    slug: 'property-development-accounting',
+    image: '/images/references/homepage/property-development.webp',
+    width: 516,
+    height: 384
+  }
+];
+const googleReviews = [
+  {
+    name: 'Scott Deacon',
+    text: "Tom and his team have been amazing, we've been using them since 2020 and wouldn't have it any other way!"
+  },
+  {
+    name: 'Jacob Nashar',
+    text: 'My experience with Thom and the Infinity22 team has been outstanding. Their depth of knowledge, responsiveness, and genuine care for their clients is second to none.'
+  },
+  {
+    name: 'Katie Graham Photography',
+    text: 'Incredible experience with the team at Infinity22.'
+  },
+  {
+    name: 'Will Choi',
+    text: 'The team at Infinity22 has been instrumental in understanding the challenges a new business faces. We are 7 months in and being able to navigate the challenges with ease is attributed to our partners (they are much more than accountants). Highly recommended to all regardless of size and tenure.'
+  },
+  {
+    name: 'kevinkemp',
+    text: "The team at Infinity22 has made everything so much easier. They really understand the challenges of my business, and in just 10 months, their guidance has been invaluable. More than accountants—they're real partners. Highly recommended!"
+  },
+  {
+    name: 'Shopa Marketing',
+    text: "As a marketing agency operating in four countries, Shopa Marketing appreciates the support from Infinity22. They've organised our business effectively, helping us optimise tax benefits and save money. Their expertise and commitment to staying updated with regulations are commendable."
+  },
+  {
+    name: 'Angelika Ates',
+    text: ''
+  },
+  {
+    name: 'Jiray Ates',
+    text: ''
+  },
+  {
+    name: 'Simon Chen',
+    text: ''
+  }
+];
+const heroProofAvatars = [
+  '/images/references/homepage/avatar2.png',
+  '/images/references/homepage/avatar3.png',
+  '/images/references/homepage/avatar4.png'
+];
+const faqs = [
+  {
+    question: 'What does a property accountant do?',
+    answer: 'Property accountants help investors manage tax planning, bookkeeping, rental property reporting, capital gains tax considerations and portfolio visibility.'
+  },
+  {
+    question: 'Do I need a specialist accountant for investment properties?',
+    answer: 'Property investors often face unique tax rules, ownership structures and reporting requirements that differ from standard individual tax returns.'
+  },
+  {
+    question: 'Can you help with rental property tax deductions?',
+    answer: 'Yes. Infinity22 helps investors review rental income, expenses, interest costs, depreciation considerations and supporting documentation.'
+  },
+  {
+    question: 'Do you provide tax advice for property?',
+    answer: 'Yes. Infinity22 provides property-tax-focused advice and support around income tax, property advice findings and private binding rulings where relevant.'
+  },
+  {
+    question: 'Can Infinity22 help with capital gains tax planning?',
+    answer: 'Yes. We help investors understand potential CGT impacts before selling, transferring or restructuring property holdings.'
+  },
+  {
+    question: 'Can Infinity22 advise me on setting up an SMSF?',
+    answer: 'No. Infinity22 cannot advise you on whether you should set up an SMSF, whether an SMSF is suitable for you, or whether you should buy property through an SMSF. If SMSF advice is needed, Infinity22 can refer you to a financial planner. Once the correct Statement of Advice has been obtained, Infinity22 can assist with the SMSF setup. If you decide to set it up yourself, Infinity22 can still assist with SMSF tax administration.'
+  },
+  {
+    question: 'Do you only work with Brisbane property investors?',
+    answer: 'While Brisbane is our primary focus, our systems and advisory approach can support property investors across Australia.'
+  }
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  schema={[localBusinessSchema('/'), faqSchema(faqs), breadcrumbSchema([{ name: 'Home', path: '/' }])]}
+>
+  <section class="home-hero">
+    <div class="hero-bg" aria-hidden="true">
+      <img src={heroBackground.src} width={heroBackground.width} height={heroBackground.height} alt="" loading="eager" decoding="async" fetchpriority="high" />
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="eyebrow">Property accountants Brisbane</p>
+      <h1>Specialist property accountants, tax advisory and bookkeeping for Brisbane investors</h1>
+      <p class="hero-lede">Property accounting and tax advisory for landlords, developers and property investors who want sharper numbers before the next move.</p>
+      <div class="hero-actions">
+        <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+      </div>
+      <div class="hero-social-proof" aria-label="Social proof">
+        <div class="hero-avatar-stack" aria-hidden="true">
+          {heroProofAvatars.map((avatar, index) => (
+            <img src={avatar} width="58" height="58" alt="" loading="eager" decoding="async" style={`--i:${index}`} />
+          ))}
+        </div>
+        <p>Supporting 150+<br />Brisbane property<br />investors</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="support-strip" aria-label="Accounting tools">
+    <div class="logo-marquee" role="region" aria-label="Software partners">
+      <div class="logo-marquee-track">
+        {[...Array(2)].map(() => (
+          <div class="logo-marquee-group" aria-hidden="true">
+            <span class="tool-logo xero"><img src="/images/home-marquee-xero-reference.png" width="119" height="120" alt="" loading="lazy" decoding="async" /></span>
+            <span class="tool-logo myob"><img src="/images/home-marquee-myob-reference.png" width="164" height="67" alt="" loading="lazy" decoding="async" /></span>
+            <span class="tool-logo quickbooks"><img src="/images/home-marquee-quickbooks-reference.png" width="292" height="69" alt="" loading="lazy" decoding="async" /></span>
+            <span class="tool-logo xero"><img src="/images/home-marquee-xero-reference.png" width="119" height="120" alt="" loading="lazy" decoding="async" /></span>
+            <span class="tool-logo myob"><img src="/images/home-marquee-myob-reference.png" width="164" height="67" alt="" loading="lazy" decoding="async" /></span>
+            <span class="tool-logo quickbooks"><img src="/images/home-marquee-quickbooks-reference.png" width="292" height="69" alt="" loading="lazy" decoding="async" /></span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-us-section" data-about-us-stats>
+    <div class="wrap section-intro centered about-us-intro">
+      <p class="eyebrow">About us</p>
+      <h2>Property accounting experts<br />helping investors grow<br />and stay compliant</h2>
+    </div>
+    <div class="wrap about-us-card-grid">
+      <article class="about-us-card about-us-card-image">
+        <img src="/images/references/homepage/about-us-experience.webp" width="576" height="386" alt="" loading="lazy" decoding="async" />
+        <div class="about-us-card-top">
+          <h3>Experience</h3>
+          <span class="about-us-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m3 10.8 9-7.2 9 7.2"/><path d="M5 9.6V20h14V9.6"/><path d="M9.5 20v-6h5v6"/></svg>
+          </span>
+        </div>
+        <div class="about-us-stat-panel">
+          <strong data-count-to="10" data-count-suffix="+">0+</strong>
+          <p>Years of property accounting and tax expertise</p>
+        </div>
+      </article>
+
+      <article class="about-us-card about-us-card-photo">
+        <img src="/images/references/homepage/about-us-client-meeting.webp" width="1000" height="667" alt="" loading="lazy" decoding="async" />
+        <div class="about-us-card-top">
+          <h3>Accuracy you can trust</h3>
+          <span class="about-us-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m6.5 12.4 3.3 3.3 7.7-8.2"/></svg>
+          </span>
+        </div>
+        <div class="about-us-stat-panel">
+          <strong data-count-to="100" data-count-suffix="%">0%</strong>
+          <p>Every financial statement and tax return is prepared with precision and compliance in mind.</p>
+        </div>
+      </article>
+
+      <article class="about-us-card about-us-card-photo">
+        <img src="/images/references/homepage/portfolio.webp" width="1000" height="668" alt="" loading="lazy" decoding="async" />
+        <div class="about-us-card-top">
+          <h3>Client portfolio</h3>
+          <span class="about-us-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M16 19v-1.2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V19"/><path d="M9.5 10.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M21 19v-1a3.3 3.3 0 0 0-2.5-3.2"/><path d="M16.5 4.8a2.9 2.9 0 0 1 0 5.4"/></svg>
+          </span>
+        </div>
+        <div class="about-us-stat-panel">
+          <strong data-count-to="150" data-count-suffix="+">0+</strong>
+          <p>Investment properties supported across Australia.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section service-canvas">
+    <div class="wrap section-intro centered">
+      <p class="eyebrow">Property accounting services</p>
+      <h2>Strategy-led accounting for every part of your portfolio.</h2>
+      <p>Focused support for the tax decisions, bookkeeping detail and property records that drive long-term investment returns.</p>
+    </div>
+    <div class="service-showcase">
+      <button type="button" class="showcase-arrow previous" aria-label="Previous service">‹</button>
+      <div class="service-mosaic" aria-label="Property accounting services">
+        {serviceCards.map((service, index) => (
+          <a class="mosaic-card service-image-card" href={service.href ?? `/services/${service.slug}/`} aria-label={service.name} data-service-card data-index={index}>
+            <img src={service.image} width={service.width} height={service.height} alt="" loading="lazy" decoding="async" />
+            <span>{service.name}</span>
+          </a>
+        ))}
+      </div>
+      <button type="button" class="showcase-arrow next" aria-label="Next service">›</button>
+      <div class="showcase-dots" aria-label="Choose a service">
+        {serviceCards.map((service, index) => (
+          <button type="button" aria-label={`Show ${service.name}`} data-service-dot data-index={index}></button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section editorial-section">
+    <div class="wrap editorial-grid">
+      <div class="editorial-image tall">
+        <img src={advisoryImage.src} width={advisoryImage.width} height={advisoryImage.height} alt="Brisbane property accountants advising investors on tax and portfolio records" loading="lazy" decoding="async" />
+      </div>
+      <div class="editorial-copy">
+        <p class="eyebrow">Why specialist accounting matters</p>
+        <h2>Property tax rules can quietly change the return on every asset.</h2>
+        <p>Property investment has unique tax rules, documentation needs and timing decisions. Infinity22 keeps the accounting tied to the investment strategy, not just the annual return.</p>
+        <p>Brisbane property investors face ongoing decisions around tax deductions, capital gains tax, bookkeeping, rental property reporting and ownership structures. Specialist property accountants help investors understand the financial impact of each decision before it affects portfolio performance.</p>
+        <p>Whether you own a single investment property or a growing portfolio, accurate reporting and proactive tax advice can improve visibility, reduce surprises and support long-term investment growth.</p>
+        <ul class="editorial-feature-list" aria-label="Specialist property accounting focus areas">
+          <li>Property tax planning</li>
+          <li>Property tax advisory</li>
+          <li>Rental property reporting</li>
+          <li>Portfolio bookkeeping</li>
+          <li>SMSF property tax administration</li>
+        </ul>
+        <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt process-flow">
+    <div class="wrap section-intro centered">
+      <p class="eyebrow">How it works</p>
+      <h2>A calm process for high-stakes property decisions.</h2>
+    </div>
+    <div class="wrap process-track">
+      {processSteps.map(([number, heading, text]) => (
+        <article>
+          <div class="process-badge" aria-hidden="true">
+            <span>{number}</span>
+            {number === '01' && <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.7.7 2.5a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6.4 6.4l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.6.6 2.5.7a2 2 0 0 1 1.7 2Z"/></svg>}
+            {number === '02' && <svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>}
+            {number === '03' && <svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-4"/><path d="M12 16V9"/><path d="M16 16v-7"/><path d="m8 10 4-3 3 2 5-6"/><path d="M16 3h4v4"/></svg>}
+            {number === '04' && <svg viewBox="0 0 24 24"><path d="m11 17 2 2a3 3 0 0 0 4.2 0l3.6-3.6a3 3 0 0 0 0-4.2l-2.1-2.1a3 3 0 0 0-4.2 0l-.5.5"/><path d="m13 7-2-2a3 3 0 0 0-4.2 0L3.2 8.6a3 3 0 0 0 0 4.2l2.1 2.1a3 3 0 0 0 4.2 0l.5-.5"/><path d="m8 12 8 0"/></svg>}
+          </div>
+          <h3>{heading}</h3>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section image-led-section bookkeeping-feature-section">
+    <div class="wrap image-led-grid bookkeeping-feature-panel">
+      <div class="bookkeeping-feature-copy">
+        <p class="eyebrow">Tax advisory for property investors</p>
+        <h2>Proactive property tax advice before the numbers become urgent.</h2>
+        <p>We help Brisbane property investors understand income tax, ownership structures, deductions and the cash flow implications behind each property decision.</p>
+        <p>Our tax advisory support covers capital gains tax planning, property advice findings and private binding ruling support where relevant, so you can make informed tax decisions with clearer evidence.</p>
+        <ul class="bookkeeping-feature-list" aria-label="Property tax advisory feature areas">
+          <li>Property income tax advice</li>
+          <li>Deduction and cash flow guidance</li>
+          <li>Capital gains tax planning</li>
+          <li>Private binding ruling support</li>
+        </ul>
+        <a class="bookkeeping-feature-cta" href="/services/property-tax-advisory/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8l4 4V21H6z"/><path d="M14 2.8V7h4"/><path d="M9 12h6"/><path d="M9 16h5"/></svg>
+          <span>Explore property tax advisory</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="image-pair bookkeeping-feature-image">
+        <img src={bookkeepingImage.src} width={bookkeepingImage.width} height={bookkeepingImage.height} alt="Property tax advisory review for Brisbane investors" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section google-reviews-section" data-google-reviews-carousel>
+    <div class="wrap section-intro centered google-reviews-intro">
+      <p class="eyebrow">Google reviews</p>
+      <h2>Trusted by business owners and property investors.</h2>
+      <p>Real feedback from clients who have worked with Infinity22 across accounting, tax, compliance and business advisory services.</p>
+    </div>
+
+    <div class="google-reviews-carousel-shell">
+      <div class="google-reviews-track" data-google-reviews-track aria-label="Google reviews carousel">
+        {googleReviews.map((review) => (
+          <article class={`google-review-card${review.text ? '' : ' compact'}`} data-google-review-card>
+            <div class="google-review-card-top">
+              <div class="google-reviewer-avatar" aria-hidden="true">{review.name.charAt(0).toUpperCase()}</div>
+              <div>
+                <h3>{review.name}</h3>
+                <div class="google-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div class="google-review-meta">Google review</div>
+              </div>
+              <span class="google-badge" aria-label="Google review">G</span>
+            </div>
+            {review.text ? (
+              <p>{review.text}</p>
+            ) : (
+              <p class="google-review-empty">5-star Google review</p>
+            )}
+            <span class="google-review-quote" aria-hidden="true">&ldquo;</span>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="google-reviews-controls" aria-label="Google reviews carousel controls">
+      <button type="button" class="google-review-arrow previous" aria-label="Previous Google review" data-google-review-prev>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/><path d="M9 12h10"/></svg>
+      </button>
+      <div class="google-review-dots" aria-label="Choose a review">
+        {googleReviews.map((review, index) => (
+          <button type="button" aria-label={`Show ${review.name} review`} data-google-review-dot data-index={index}></button>
+        ))}
+      </div>
+      <button type="button" class="google-review-arrow next" aria-label="Next Google review" data-google-review-next>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/><path d="M5 12h10"/></svg>
+      </button>
+    </div>
+
+  </section>
+  <section class="section property-faq-section">
+    <div class="wrap section-intro centered">
+      <p class="eyebrow">Common questions</p>
+      <h2>Questions property investors ask most often.</h2>
+    </div>
+    <div class="wrap property-faq-accordion">
+      {faqs.map((faq) => (
+        <details class="property-faq-item">
+          <summary>
+            <span>{faq.question}</span>
+            <span class="property-faq-icon" aria-hidden="true"></span>
+          </summary>
+          <p>{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="wrap final-cta">
+      <p class="eyebrow">Strategy session</p>
+      <h2>Build your property portfolio the smart way.</h2>
+      <p>Work with Brisbane property accountants who understand the financial side of property investing.</p>
+      <a class="button accent" href="/book-consultation/">Book Your Strategy Session</a>
+    </div>
+  </section>
+
+  <script>
+    const aboutUsStats = document.querySelector('[data-about-us-stats]');
+
+    if (aboutUsStats) {
+      const statNumbers = Array.from(aboutUsStats.querySelectorAll('[data-count-to]'));
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let hasAnimatedStats = false;
+
+      const setStatValue = (stat, value) => {
+        const suffix = stat.dataset.countSuffix || '';
+        stat.textContent = `${value}${suffix}`;
+      };
+
+      const setFinalStatValues = () => {
+        statNumbers.forEach((stat) => {
+          setStatValue(stat, Number(stat.dataset.countTo || 0));
+        });
+      };
+
+      const animateStatValues = () => {
+        if (hasAnimatedStats) return;
+        hasAnimatedStats = true;
+
+        if (reducedMotion) {
+          setFinalStatValues();
+          return;
+        }
+
+        const duration = 1500;
+        const start = window.performance.now();
+
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+
+          statNumbers.forEach((stat) => {
+            const target = Number(stat.dataset.countTo || 0);
+            setStatValue(stat, Math.round(target * eased));
+          });
+
+          if (progress < 1) {
+            window.requestAnimationFrame(tick);
+          } else {
+            setFinalStatValues();
+          }
+        };
+
+        window.requestAnimationFrame(tick);
+      };
+
+      if ('IntersectionObserver' in window) {
+        const statsObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            animateStatValues();
+            observer.disconnect();
+          });
+        }, { threshold: 0.3 });
+
+        statsObserver.observe(aboutUsStats);
+      } else {
+        animateStatValues();
+      }
+    }
+
+    const googleReviewsCarousel = document.querySelector('[data-google-reviews-carousel]');
+
+    if (googleReviewsCarousel) {
+      const track = googleReviewsCarousel.querySelector('[data-google-reviews-track]');
+      const cards = Array.from(googleReviewsCarousel.querySelectorAll('[data-google-review-card]'));
+      const dots = Array.from(googleReviewsCarousel.querySelectorAll('[data-google-review-dot]'));
+      const previous = googleReviewsCarousel.querySelector('[data-google-review-prev]');
+      const next = googleReviewsCarousel.querySelector('[data-google-review-next]');
+      const mobileQuery = window.matchMedia('(max-width: 900px)');
+      let activeIndex = 0;
+
+      const getTrackGap = () => {
+        const styles = window.getComputedStyle(track);
+        const gapValue = Number.parseFloat(styles.gap);
+        return Number.isFinite(gapValue) ? gapValue : 0;
+      };
+
+      const getStep = () => {
+        const firstCard = cards[0];
+        if (!firstCard) return 0;
+        return firstCard.getBoundingClientRect().width + getTrackGap();
+      };
+
+      const getCenteredOffset = () => {
+        const firstCard = cards[0];
+        if (!firstCard) return 0;
+        const shell = track.parentElement;
+        const visibleCards = Math.min(3, cards.length);
+        const cardWidth = firstCard.getBoundingClientRect().width;
+        const groupWidth = (visibleCards * cardWidth) + (Math.max(visibleCards - 1, 0) * getTrackGap());
+        return Math.max((shell.getBoundingClientRect().width - groupWidth) / 2, 0);
+      };
+
+      const setActiveReview = (index, options = {}) => {
+        const { scroll = true } = options;
+        if (!cards.length) return;
+        activeIndex = (index + cards.length) % cards.length;
+
+        dots.forEach((dot, dotIndex) => {
+          dot.classList.toggle('is-active', dotIndex === activeIndex);
+        });
+
+        if (mobileQuery.matches && scroll) {
+          cards[activeIndex]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          return;
+        }
+
+        track.style.transform = `translate3d(${getCenteredOffset() - activeIndex * getStep()}px, 0, 0)`;
+      };
+
+      previous?.addEventListener('click', () => setActiveReview(activeIndex - 1));
+      next?.addEventListener('click', () => setActiveReview(activeIndex + 1));
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          setActiveReview(Number(dot.dataset.index || 0));
+        });
+      });
+
+      mobileQuery.addEventListener('change', () => setActiveReview(activeIndex));
+      window.addEventListener('resize', () => {
+        if (!mobileQuery.matches) setActiveReview(activeIndex);
+      });
+
+      setActiveReview(0, { scroll: false });
+    }
+
+    const showcase = document.querySelector('.service-showcase');
+
+    if (showcase) {
+      const track = showcase.querySelector('.service-mosaic');
+      const cards = Array.from(showcase.querySelectorAll('[data-service-card]'));
+      const dots = Array.from(showcase.querySelectorAll('[data-service-dot]'));
+      const previous = showcase.querySelector('.showcase-arrow.previous');
+      const next = showcase.querySelector('.showcase-arrow.next');
+      const mobileQuery = window.matchMedia('(max-width: 900px)');
+      let activeIndex = Math.min(3, cards.length - 1);
+      let pointerStartX = 0;
+      let pointerStartY = 0;
+      let pointerMoved = false;
+      let syncScroll = false;
+      let scrollFrame = 0;
+
+      const wrapIndex = (index) => (index + cards.length) % cards.length;
+      const shortestOffset = (index) => {
+        let offset = index - activeIndex;
+        const half = cards.length / 2;
+        if (offset > half) offset -= cards.length;
+        if (offset < -half) offset += cards.length;
+        return offset;
+      };
+
+      const scrollActiveCardIntoView = () => {
+        if (!mobileQuery.matches || !track) return;
+        const activeCard = cards[activeIndex];
+        if (!activeCard) return;
+        syncScroll = true;
+        activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        window.setTimeout(() => {
+          syncScroll = false;
+        }, 460);
+      };
+
+      const setActive = (index, options = {}) => {
+        activeIndex = wrapIndex(index);
+        showcase.classList.add('is-enhanced');
+
+        cards.forEach((card, cardIndex) => {
+          const position = shortestOffset(cardIndex);
+          card.dataset.position = String(position);
+          card.classList.toggle('is-active', cardIndex === activeIndex);
+          card.setAttribute('aria-current', cardIndex === activeIndex ? 'true' : 'false');
+          card.setAttribute('tabindex', Math.abs(position) <= 3 ? '0' : '-1');
+        });
+
+        dots.forEach((dot, dotIndex) => {
+          dot.classList.toggle('is-active', dotIndex === activeIndex);
+          dot.setAttribute('aria-current', dotIndex === activeIndex ? 'true' : 'false');
+        });
+
+        if (options.scroll !== false) scrollActiveCardIntoView();
+      };
+
+      previous?.addEventListener('click', () => setActive(activeIndex - 1));
+      next?.addEventListener('click', () => setActive(activeIndex + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          setActive(Number(dot.dataset.index || 0));
+        });
+      });
+
+      cards.forEach((card) => {
+        card.addEventListener('pointerdown', (event) => {
+          pointerStartX = event.clientX;
+          pointerStartY = event.clientY;
+          pointerMoved = false;
+        });
+
+        card.addEventListener('pointermove', (event) => {
+          if (Math.abs(event.clientX - pointerStartX) > 8 || Math.abs(event.clientY - pointerStartY) > 8) {
+            pointerMoved = true;
+          }
+        });
+
+        card.addEventListener('mouseenter', () => {
+          if (mobileQuery.matches) return;
+          setActive(Number(card.dataset.index || 0), { scroll: false });
+        });
+
+        card.addEventListener('focus', () => {
+          if (mobileQuery.matches) return;
+          setActive(Number(card.dataset.index || 0), { scroll: false });
+        });
+
+        card.addEventListener('click', (event) => {
+          const index = Number(card.dataset.index || 0);
+          if (pointerMoved || index !== activeIndex) {
+            event.preventDefault();
+            setActive(index);
+          }
+        });
+      });
+
+      track?.addEventListener('scroll', () => {
+        if (!mobileQuery.matches || syncScroll || !track) return;
+        window.cancelAnimationFrame(scrollFrame);
+        scrollFrame = window.requestAnimationFrame(() => {
+          const trackRect = track.getBoundingClientRect();
+          const center = trackRect.left + trackRect.width / 2;
+          let closestIndex = activeIndex;
+          let closestDistance = Infinity;
+
+          cards.forEach((card, index) => {
+            const rect = card.getBoundingClientRect();
+            const distance = Math.abs(rect.left + rect.width / 2 - center);
+            if (distance < closestDistance) {
+              closestDistance = distance;
+              closestIndex = index;
+            }
+          });
+
+          if (closestIndex !== activeIndex) setActive(closestIndex, { scroll: false });
+        });
+      }, { passive: true });
+
+      mobileQuery.addEventListener?.('change', () => setActive(activeIndex));
+      setActive(activeIndex, { scroll: false });
+    }
+  </script>
+</BaseLayout>

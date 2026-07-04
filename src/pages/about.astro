@@ -1,0 +1,1394 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { services, site, url } from '@/data/site';
+import { breadcrumbSchema, localBusinessSchema } from '@/utils/schema';
+import storyAstronautTransparentImage from '@/assets/images/about-story-astronaut-transparent.webp';
+import portfolioImage from '@/assets/images/about-investor-property-outlook.webp';
+import astronautRocketImage from '@/assets/images/about-astronaut-rocket.webp';
+
+const title = 'About Infinity22 Property Accountants Brisbane';
+const description = 'Meet Infinity22, specialist Brisbane property accountants helping investors, landlords and developers make clearer tax, bookkeeping and portfolio decisions.';
+const canonical = url('/about/');
+const expertiseLanes = services.slice(0, 6).map((service) =>
+  service.slug === 'property-tax-advisory'
+    ? { ...service, name: 'Property Tax Advisory' }
+    : service
+).sort((a, b) =>
+  a.slug === 'property-tax-advisory' ? -1 : b.slug === 'property-tax-advisory' ? 1 : 0
+);
+const expertiseSummaries = [
+  {
+    label: 'Exit planning',
+    icon: 'graph-dollar',
+    iconImage: '/images/references/about%20us/Capital%20gains%20tax.png',
+    text: 'Property tax advice across income tax, deductions, structures, CGT and clearer tax positions.'
+  },
+  {
+    label: 'Portfolio foundations',
+    icon: 'house-pin',
+    iconImage: '/images/references/about%20us/property%20accountants%20brisbane.png',
+    text: 'Property-led accounting that keeps ownership, cash flow and reporting connected.'
+  },
+  {
+    label: 'Tax strategy',
+    icon: 'tax-calc',
+    iconImage: '/images/references/about%20us/tax%20accountants%20for%20property%20investors.png',
+    text: 'Investor tax planning across deductions, timing, structures and year-end decisions.'
+  },
+  {
+    label: 'Record systems',
+    icon: 'checklist',
+    iconImage: '/images/references/about%20us/bookkeeping.png',
+    text: 'Bookkeeping workflows that keep income, loans and expenses clear by property.'
+  },
+  {
+    label: 'Rental compliance',
+    icon: 'rental-search',
+    iconImage: '/images/references/about%20us/rental%20property%20tax.png',
+    text: 'Accurate rental schedules, deduction support and documentation for each asset.'
+  },
+  {
+    label: 'Development activity',
+    icon: 'blueprint',
+    iconImage: '/images/references/about%20us/property%20development.png',
+    text: 'Project accounting for costs, GST, funding, margins and development decisions.'
+  }
+];
+const googleReviews = [
+  {
+    name: 'Scott Deacon',
+    text: "Tom and his team have been amazing, we've been using them since 2020 and wouldn't have it any other way!"
+  },
+  {
+    name: 'Jacob Nashar',
+    text: 'My experience with Thom and the Infinity22 team has been outstanding. Their depth of knowledge, responsiveness, and genuine care for their clients is second to none.'
+  },
+  {
+    name: 'Katie Graham Photography',
+    text: 'Incredible experience with the team at Infinity22.'
+  },
+  {
+    name: 'Will Choi',
+    text: 'The team at Infinity22 has been instrumental in understanding the challenges a new business faces. We are 7 months in and being able to navigate the challenges with ease is attributed to our partners (they are much more than accountants). Highly recommended to all regardless of size and tenure.'
+  },
+  {
+    name: 'kevinkemp',
+    text: "The team at Infinity22 has made everything so much easier. They really understand the challenges of my business, and in just 10 months, their guidance has been invaluable. More than accountants—they're real partners. Highly recommended!"
+  },
+  {
+    name: 'Shopa Marketing',
+    text: "As a marketing agency operating in four countries, Shopa Marketing appreciates the support from Infinity22. They've organised our business effectively, helping us optimise tax benefits and save money. Their expertise and commitment to staying updated with regulations are commendable."
+  },
+  {
+    name: 'Angelika Ates',
+    text: ''
+  },
+  {
+    name: 'Jiray Ates',
+    text: ''
+  },
+  {
+    name: 'Simon Chen',
+    text: ''
+  }
+];
+const standForFeatures = [
+  {
+    title: 'Every recommendation starts with the asset.',
+    text: 'We begin with the property, ownership structure and investor goal before we talk about forms, ledgers or tax labels.'
+  },
+  {
+    title: 'Complex tax rules. Clear decisions.',
+    text: 'Property accounting can get technical quickly. We translate the numbers into practical next steps before decisions become expensive.'
+  },
+  {
+    title: 'Documentation built for scrutiny.',
+    text: 'Clean records, reconciled statements and supportable tax positions give investors more confidence at review, refinance or sale time.'
+  },
+  {
+    title: 'Advice beyond this year\'s return.',
+    text: 'Good advice should connect this year\'s return with the next purchase, refinance, restructure or exit.'
+  }
+];
+const reasons = [
+  'You want accounting that understands rental income, loans, deductions and property ownership structures.',
+  'You need clearer visibility before tax time, not a rushed reconstruction after year end.',
+  'You are planning a sale, transfer, development project or SMSF property decision.',
+  'You want practical advice from accountants who think about portfolio performance, not just compliance.'
+];
+---
+<BaseLayout title={title} description={description} canonical={canonical} schema={[localBusinessSchema('/about/'), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }])]}>
+  <section class="about-page-hero">
+    <div class="wrap about-page-hero-grid">
+      <div class="about-page-hero-copy">
+        <p class="eyebrow">About Infinity22</p>
+        <h1>Property accountants built for investors who think ahead.</h1>
+        <p class="about-page-lede">Infinity22 exists to give property investors, landlords and developers accounting support that understands the asset, the tax position and the next portfolio decision.</p>
+        <p>We bring tax planning, bookkeeping, rental property reporting, capital gains visibility and structure-aware advice together, so your accounting supports the investment strategy instead of simply recording what happened last year.</p>
+        <div class="about-page-actions">
+          <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+          <a class="button secondary" href="/services/">Explore Services</a>
+        </div>
+      </div>
+      <div class="about-page-hero-media">
+        <img class="about-page-hero-rocket" src={astronautRocketImage.src} width={astronautRocketImage.width} height={astronautRocketImage.height} alt="Infinity22 astronaut riding a rocket through space with a branded flag" loading="eager" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <section class="about-proof-section" aria-label="Infinity22 proof points" data-about-page-stats>
+    <div class="wrap about-proof-rail">
+      <div>
+        <strong data-count-to="10" data-count-suffix="+">0+</strong>
+        <span>Years of property accounting and tax expertise</span>
+      </div>
+      <div>
+        <strong data-count-to="150" data-count-suffix="+">0+</strong>
+        <span>Investment properties supported across Australia</span>
+      </div>
+      <div>
+        <strong data-count-to="5" data-count-decimals="1">0.0</strong>
+        <span>Google rating from client feedback</span>
+      </div>
+      <div>
+        <strong data-count-to="100" data-count-suffix="%">0%</strong>
+        <span>Precision and compliance mindset across every engagement</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-story-section">
+    <div class="wrap about-story-grid">
+      <div class="about-story-image">
+        <img src={storyAstronautTransparentImage.src} width={storyAstronautTransparentImage.width} height={storyAstronautTransparentImage.height} alt="Infinity22 astronaut standing on the moon with a branded flag" loading="lazy" decoding="async" />
+      </div>
+      <div class="about-story-copy">
+        <p class="eyebrow">Our story</p>
+        <h2>Created for property decisions, not generic accounting work.</h2>
+        <p>Property investing is rarely a once-a-year accounting exercise. Every purchase, refinance, rental review, repair, renovation, sale or restructure can change tax outcomes and portfolio visibility.</p>
+        <p>Infinity22 was shaped around that reality. We help clients keep the accounting tied to the property strategy, with cleaner documentation, better reporting and advice that considers what each number means for the next decision.</p>
+        <div class="about-story-quote">
+          <p>"The goal is simple: make property numbers clearer before they become pressure."</p>
+          <span>{site.shortName}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-space-values-section" aria-labelledby="about-space-values-title">
+    <div class="wrap about-space-values-inner">
+      <div class="about-space-values-header">
+        <p class="eyebrow">Our values</p>
+        <h2 id="about-space-values-title">Guided by values.<br />Focused on your success.</h2>
+        <p>Our values shape the way we work, the decisions we make, and the relationships we build with our clients.</p>
+      </div>
+
+      <div class="about-space-values-grid" aria-label="Infinity22 values">
+        <article class="about-space-value">
+          <div class="about-space-icon" aria-hidden="true">
+            <img src="/images/references/about%20us/Honesty-transparent.png" width="192" height="185" alt="" loading="lazy" decoding="async" />
+          </div>
+          <h3>Honesty</h3>
+          <span></span>
+          <p>We believe in transparency and open communication. Honesty is at the core of every relationship we build.</p>
+        </article>
+
+        <article class="about-space-value">
+          <div class="about-space-icon" aria-hidden="true">
+            <img src="/images/references/about%20us/Reliability-transparent.png" width="187" height="194" alt="" loading="lazy" decoding="async" />
+          </div>
+          <h3>Reliability</h3>
+          <span></span>
+          <p>Our clients count on us. We deliver on our promises and ensure consistent, dependable support.</p>
+        </article>
+
+        <article class="about-space-value">
+          <div class="about-space-icon" aria-hidden="true">
+            <img src="/images/references/about%20us/Detail-Oriented-transparent.png" width="189" height="185" alt="" loading="lazy" decoding="async" />
+          </div>
+          <h3>Detail-Oriented</h3>
+          <span></span>
+          <p>We focus on the details that matter. Precision and accuracy drive everything we do.</p>
+        </article>
+
+        <article class="about-space-value">
+          <div class="about-space-icon" aria-hidden="true">
+            <img src="/images/references/about%20us/Proactive-transparent.png" width="187" height="184" alt="" loading="lazy" decoding="async" />
+          </div>
+          <h3>Proactive</h3>
+          <span></span>
+          <p>We look ahead so you can stay ahead. Proactive advice and solutions help your portfolio grow.</p>
+        </article>
+
+        <article class="about-space-value">
+          <div class="about-space-icon" aria-hidden="true">
+            <img src="/images/references/about%20us/Client-focused-transparent.png" width="185" height="183" alt="" loading="lazy" decoding="async" />
+          </div>
+          <h3>Client-Focused</h3>
+          <span></span>
+          <p>Your goals are our priority. We tailor our services to your needs and support your long-term success.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-values-section">
+    <div class="wrap section-intro centered">
+      <p class="eyebrow">What we stand for</p>
+      <h2>Calm, specific advice for high-stakes property decisions.</h2>
+      <p>Investors choose Infinity22 because the advice is focused, records-driven and built around property outcomes.</p>
+    </div>
+    <div class="wrap about-standards-grid">
+      {standForFeatures.map((feature, index) => (
+        <article class="about-standard-feature">
+          <h3>{feature.title}</h3>
+          <p>{feature.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section about-choice-section">
+    <div class="wrap about-choice-panel">
+      <div class="about-choice-copy">
+        <p class="eyebrow">Why investors choose us</p>
+        <h2>Because property portfolios need advice with context.</h2>
+        <p>Standard accounting often looks backwards. Property investors need reporting and tax guidance that can also support timing, ownership, finance, cash flow and exit decisions.</p>
+        <ul class="about-choice-list">
+          {reasons.map((reason) => (
+            <li>{reason}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="about-choice-image">
+        <img src={portfolioImage.src} width={portfolioImage.width} height={portfolioImage.height} alt="Premium Brisbane apartment outlook for property investors" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-expertise-section">
+    <div class="wrap about-expertise-header">
+      <div>
+        <p class="eyebrow">Specialist expertise</p>
+        <h2>Support across the property accounting lifecycle.</h2>
+      </div>
+      <p>From a first rental property to development activity, SMSF ownership or a capital gains event, the accounting needs to stay connected to the portfolio.</p>
+    </div>
+    <div class="wrap about-expertise-grid">
+      {expertiseLanes.map((service, index) => (
+        <a class="about-expertise-card" href={`/services/${service.slug}/`}>
+          <div class="about-expertise-card-top">
+            <div class="about-expertise-icon" data-icon={expertiseSummaries[index].icon} aria-hidden="true">
+              <img src={expertiseSummaries[index].iconImage} width="160" height="148" alt="" loading="lazy" decoding="async" />
+            </div>
+            <span>{expertiseSummaries[index].label}</span>
+          </div>
+          <h3>{service.name}</h3>
+          <p>{expertiseSummaries[index].text}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section google-reviews-section" data-google-reviews-carousel>
+    <div class="wrap section-intro centered google-reviews-intro">
+      <p class="eyebrow">Google reviews</p>
+      <h2>Trusted by business owners and property investors.</h2>
+      <p>Real feedback from clients who have worked with Infinity22 across accounting, tax, compliance and business advisory services.</p>
+    </div>
+
+    <div class="google-reviews-carousel-shell">
+      <div class="google-reviews-track" data-google-reviews-track aria-label="Google reviews carousel">
+        {googleReviews.map((review) => (
+          <article class={`google-review-card${review.text ? '' : ' compact'}`} data-google-review-card>
+            <div class="google-review-card-top">
+              <div class="google-reviewer-avatar" aria-hidden="true">{review.name.charAt(0).toUpperCase()}</div>
+              <div>
+                <h3>{review.name}</h3>
+                <div class="google-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div class="google-review-meta">Google review</div>
+              </div>
+              <span class="google-badge" aria-label="Google review">G</span>
+            </div>
+            {review.text ? (
+              <p>{review.text}</p>
+            ) : (
+              <p class="google-review-empty">5-star Google review</p>
+            )}
+            <span class="google-review-quote" aria-hidden="true">&ldquo;</span>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="google-reviews-controls" aria-label="Google reviews carousel controls">
+      <button type="button" class="google-review-arrow previous" aria-label="Previous Google review" data-google-review-prev>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/><path d="M9 12h10"/></svg>
+      </button>
+      <div class="google-review-dots" aria-label="Choose a review">
+        {googleReviews.map((review, index) => (
+          <button type="button" aria-label={`Show ${review.name} review`} data-google-review-dot data-index={index}></button>
+        ))}
+      </div>
+      <button type="button" class="google-review-arrow next" aria-label="Next Google review" data-google-review-next>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/><path d="M5 12h10"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="wrap final-cta">
+      <p class="eyebrow">Start with clarity</p>
+      <h2>Bring more confidence to your property numbers.</h2>
+      <p>Work with Brisbane property accountants who understand the tax, bookkeeping and reporting detail behind property investment.</p>
+      <a class="button accent" href="/book-consultation/">Book Your Strategy Session</a>
+    </div>
+  </section>
+
+  <script>
+    const aboutPageStats = document.querySelector('[data-about-page-stats]');
+
+    if (aboutPageStats) {
+      const statNumbers = Array.from(aboutPageStats.querySelectorAll('[data-count-to]'));
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let hasAnimatedStats = false;
+
+      const formatStatValue = (stat, value) => {
+        const suffix = stat.dataset.countSuffix || '';
+        const decimals = Number(stat.dataset.countDecimals || 0);
+        return `${value.toFixed(decimals)}${suffix}`;
+      };
+
+      const setStatValue = (stat, value) => {
+        stat.textContent = formatStatValue(stat, value);
+      };
+
+      const setFinalStatValues = () => {
+        statNumbers.forEach((stat) => {
+          setStatValue(stat, Number(stat.dataset.countTo || 0));
+        });
+      };
+
+      const animateStatValues = () => {
+        if (hasAnimatedStats) return;
+        hasAnimatedStats = true;
+
+        if (reducedMotion) {
+          setFinalStatValues();
+          return;
+        }
+
+        const duration = 1500;
+        const start = window.performance.now();
+
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+
+          statNumbers.forEach((stat) => {
+            const target = Number(stat.dataset.countTo || 0);
+            const decimals = Number(stat.dataset.countDecimals || 0);
+            const value = decimals > 0 ? target * eased : Math.round(target * eased);
+            setStatValue(stat, value);
+          });
+
+          if (progress < 1) {
+            window.requestAnimationFrame(tick);
+          } else {
+            setFinalStatValues();
+          }
+        };
+
+        window.requestAnimationFrame(tick);
+      };
+
+      if ('IntersectionObserver' in window) {
+        const statsObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            animateStatValues();
+            observer.disconnect();
+          });
+        }, { threshold: 0.3 });
+
+        statsObserver.observe(aboutPageStats);
+      } else {
+        animateStatValues();
+      }
+    }
+
+    const googleReviewsCarousel = document.querySelector('[data-google-reviews-carousel]');
+
+    if (googleReviewsCarousel) {
+      const track = googleReviewsCarousel.querySelector('[data-google-reviews-track]');
+      const cards = Array.from(googleReviewsCarousel.querySelectorAll('[data-google-review-card]'));
+      const dots = Array.from(googleReviewsCarousel.querySelectorAll('[data-google-review-dot]'));
+      const previous = googleReviewsCarousel.querySelector('[data-google-review-prev]');
+      const next = googleReviewsCarousel.querySelector('[data-google-review-next]');
+      const mobileQuery = window.matchMedia('(max-width: 900px)');
+      let activeIndex = 0;
+
+      const getTrackGap = () => {
+        const styles = window.getComputedStyle(track);
+        const gapValue = Number.parseFloat(styles.gap);
+        return Number.isFinite(gapValue) ? gapValue : 0;
+      };
+
+      const getStep = () => {
+        const firstCard = cards[0];
+        if (!firstCard) return 0;
+        return firstCard.getBoundingClientRect().width + getTrackGap();
+      };
+
+      const getCenteredOffset = () => {
+        const firstCard = cards[0];
+        if (!firstCard) return 0;
+        const shell = track.parentElement;
+        const visibleCards = Math.min(3, cards.length);
+        const cardWidth = firstCard.getBoundingClientRect().width;
+        const groupWidth = (visibleCards * cardWidth) + (Math.max(visibleCards - 1, 0) * getTrackGap());
+        return Math.max((shell.getBoundingClientRect().width - groupWidth) / 2, 0);
+      };
+
+      const setActiveReview = (index) => {
+        if (!cards.length) return;
+        activeIndex = (index + cards.length) % cards.length;
+
+        dots.forEach((dot, dotIndex) => {
+          dot.classList.toggle('is-active', dotIndex === activeIndex);
+        });
+
+        if (mobileQuery.matches) {
+          cards[activeIndex]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          return;
+        }
+
+        track.style.transform = `translate3d(${getCenteredOffset() - activeIndex * getStep()}px, 0, 0)`;
+      };
+
+      previous?.addEventListener('click', () => setActiveReview(activeIndex - 1));
+      next?.addEventListener('click', () => setActiveReview(activeIndex + 1));
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          setActiveReview(Number(dot.dataset.index || 0));
+        });
+      });
+
+      mobileQuery.addEventListener('change', () => setActiveReview(activeIndex));
+      window.addEventListener('resize', () => {
+        if (!mobileQuery.matches) setActiveReview(activeIndex);
+      });
+
+      setActiveReview(0);
+    }
+  </script>
+</BaseLayout>
+
+<style is:global>
+  .about-page-hero {
+    padding: clamp(5rem, 9vw, 8.5rem) 0 clamp(4rem, 7vw, 6.5rem);
+    background:
+      radial-gradient(circle at 78% 12%, rgba(31, 111, 235, .1), transparent 30%),
+      radial-gradient(circle at 82% 62%, rgba(84, 164, 255, .13), transparent 34%),
+      linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    overflow: visible;
+  }
+
+  .about-page-hero-grid,
+  .about-story-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4.8vw, 5.25rem);
+    align-items: center;
+  }
+
+  .about-page-hero-copy h1 {
+    max-width: 14ch;
+    font-size: clamp(2.85rem, 5.45vw, 5.45rem);
+    line-height: 1;
+  }
+
+  .about-page-lede {
+    color: var(--ink);
+    font-size: clamp(1.14rem, 1.7vw, 1.38rem);
+    font-weight: 800;
+    line-height: 1.55;
+  }
+
+  .about-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .9rem;
+    margin-top: clamp(1.6rem, 3vw, 2.25rem);
+  }
+
+  .about-page-hero-media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: clamp(33rem, 44vw, 43rem);
+    overflow: visible;
+  }
+
+  .about-story-image img,
+  .about-choice-image img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .about-page-hero-rocket {
+    width: min(58rem, 118%);
+    max-width: none;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    filter: none;
+    animation: aboutRocketDrift 16s cubic-bezier(.45, 0, .2, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  .about-story-image img,
+  .about-choice-image img {
+    object-fit: cover;
+  }
+
+  @keyframes aboutRocketDrift {
+    0% {
+      opacity: 0;
+      transform: translate3d(-9%, 8%, 0) scale(.96);
+    }
+
+    10% {
+      opacity: 1;
+    }
+
+    70% {
+      opacity: 1;
+      transform: translate3d(7%, -6%, 0) scale(1.02);
+    }
+
+    92% {
+      opacity: .18;
+      transform: translate3d(17%, -14%, 0) scale(1.05);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate3d(-9%, 8%, 0) scale(.96);
+    }
+  }
+
+  @keyframes aboutRocketDriftMobile {
+    0% {
+      opacity: 0;
+      transform: translate3d(-13%, 11%, 0) scale(1);
+    }
+
+    10% {
+      opacity: 1;
+    }
+
+    70% {
+      opacity: 1;
+      transform: translate3d(10%, -10%, 0) scale(1.05);
+    }
+
+    92% {
+      opacity: .26;
+      transform: translate3d(18%, -16%, 0) scale(1.08);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate3d(-13%, 11%, 0) scale(1);
+    }
+  }
+
+  @keyframes aboutStoryFlagWave {
+    0%,
+    100% {
+      transform: translate3d(-.35%, 0, 0) scale(1.028) rotate(-.08deg) skewX(-.12deg);
+    }
+
+    45% {
+      transform: translate3d(.45%, -.18%, 0) scale(1.032) rotate(.1deg) skewX(.18deg);
+    }
+
+    72% {
+      transform: translate3d(.12%, .12%, 0) scale(1.03) rotate(.04deg) skewX(-.08deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-page-hero-rocket {
+      animation: none;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .about-proof-section {
+    padding: clamp(2.5rem, 5vw, 4rem) 0;
+    background: white;
+  }
+
+  .about-proof-rail {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid rgba(16, 24, 39, .08);
+    border-radius: 8px;
+    background: rgba(16, 24, 39, .08);
+    box-shadow: var(--soft-shadow);
+  }
+
+  .about-proof-rail div {
+    min-height: 11.5rem;
+    padding: clamp(1.25rem, 2.6vw, 2rem);
+    background: linear-gradient(180deg, #ffffff 0%, #fbfdfc 100%);
+  }
+
+  .about-proof-rail strong {
+    display: block;
+    color: #071527;
+    font-size: clamp(2.6rem, 4.5vw, 4.8rem);
+    line-height: .9;
+  }
+
+  .about-proof-rail span {
+    display: block;
+    margin-top: 1rem;
+    color: #475569;
+    font-weight: 750;
+    line-height: 1.45;
+  }
+
+  .about-story-section {
+    background: white;
+  }
+
+  .about-story-grid {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  }
+
+  .about-choice-image {
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+  }
+
+  .about-story-image {
+    display: grid;
+    place-items: center;
+    min-height: clamp(35rem, 47vw, 46rem);
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .about-story-image img {
+    width: min(112%, 46rem);
+    max-width: none;
+    height: auto;
+    max-height: 47rem;
+    object-fit: contain;
+    object-position: center;
+    transform-origin: 52% 28%;
+    animation: aboutStoryFlagWave 14s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .about-story-copy {
+    max-width: 43rem;
+  }
+
+  .about-story-quote {
+    margin-top: clamp(1.6rem, 3vw, 2.2rem);
+    padding: clamp(1.35rem, 2.8vw, 2rem);
+    border-left: 4px solid var(--blue);
+    border-radius: 8px;
+    background: #f6faff;
+  }
+
+  .about-story-quote p {
+    margin: 0;
+    color: #071527;
+    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+    font-weight: 850;
+    line-height: 1.45;
+  }
+
+  .about-story-quote span {
+    display: block;
+    margin-top: .8rem;
+    color: var(--blue);
+    font-weight: 950;
+  }
+
+  .about-space-values-section {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(5.5rem, 9vw, 8rem) 0 clamp(6rem, 10vw, 9rem);
+    color: white;
+    background:
+      radial-gradient(circle at 14% 22%, rgba(48, 139, 255, .24), transparent 17rem),
+      radial-gradient(circle at 80% 18%, rgba(31, 111, 235, .13), transparent 19rem),
+      radial-gradient(circle at 50% 100%, rgba(31, 111, 235, .14), transparent 30rem),
+      linear-gradient(180deg, #020814 0%, #031225 48%, #020916 100%);
+  }
+
+  .about-space-values-section::before,
+  .about-space-values-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .about-space-values-section::before {
+    opacity: .58;
+    background-image:
+      radial-gradient(circle, rgba(255, 255, 255, .82) 0 1px, transparent 1.5px),
+      radial-gradient(circle, rgba(84, 164, 255, .56) 0 1px, transparent 1.5px),
+      radial-gradient(circle, rgba(255, 255, 255, .36) 0 1px, transparent 1.5px);
+    background-position: 0 0, 2.5rem 3rem, 5rem 1.25rem;
+    background-size: 9rem 8rem, 13rem 11rem, 17rem 15rem;
+  }
+
+  .about-space-values-section::after {
+    background:
+      radial-gradient(circle at 13% 24%, rgba(84, 164, 255, .18), transparent 11rem),
+      linear-gradient(180deg, rgba(2, 8, 20, .08), rgba(2, 8, 20, .62));
+  }
+
+  .about-space-values-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-space-values-header {
+    max-width: 58rem;
+    margin: 0 auto clamp(4.25rem, 7vw, 6rem);
+    text-align: center;
+  }
+
+  .about-space-values-header .eyebrow {
+    color: #54a4ff;
+  }
+
+  .about-space-values-header h2 {
+    margin: .9rem 0 1.25rem;
+    color: #f7fbff;
+    font-size: clamp(2.8rem, 4.45vw, 4.45rem);
+    font-weight: 700;
+    line-height: 1.08;
+    text-shadow: 0 14px 44px rgba(84, 164, 255, .24);
+  }
+
+  .about-space-values-header p:not(.eyebrow) {
+    max-width: 44rem;
+    margin: 0 auto;
+    color: rgba(236, 244, 255, .72);
+    font-size: clamp(1.02rem, 1.35vw, 1.22rem);
+    line-height: 1.68;
+  }
+
+  .about-space-values-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .about-space-value {
+    position: relative;
+    display: grid;
+    grid-template-rows: 13.35rem 2rem 2.45rem auto;
+    justify-items: center;
+    align-items: start;
+    min-height: 27.75rem;
+    padding: 0 clamp(1.35rem, 1.65vw, 1.75rem);
+    text-align: center;
+  }
+
+  .about-space-value + .about-space-value::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.45rem;
+    bottom: 1.4rem;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(84, 164, 255, .4) 22%, rgba(84, 164, 255, .13) 78%, transparent);
+  }
+
+  .about-space-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(9rem, 10.6vw, 11rem);
+    height: clamp(9rem, 10.6vw, 11rem);
+    align-self: start;
+    margin-bottom: 0;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 48% 38%, rgba(255, 255, 255, .08), transparent 20%),
+      radial-gradient(circle at 50% 42%, rgba(84, 164, 255, .2), transparent 47%),
+      radial-gradient(circle at 50% 50%, rgba(4, 17, 34, .92), rgba(3, 11, 24, .25) 64%, transparent 66%);
+    box-shadow:
+      inset 0 0 0 1px rgba(84, 164, 255, .32),
+      inset 0 18px 40px rgba(255, 255, 255, .045),
+      0 0 38px rgba(31, 111, 235, .34),
+      0 18px 40px rgba(0, 0, 0, .26);
+  }
+
+  .about-space-icon::after {
+    content: "";
+    position: absolute;
+    inset: -.45rem;
+    border-radius: inherit;
+    border: 1px solid rgba(84, 164, 255, .14);
+  }
+
+  .about-space-icon svg {
+    width: 72%;
+    height: 72%;
+    overflow: visible;
+    fill: none;
+    stroke: none;
+    stroke-width: 0;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter:
+      drop-shadow(0 0 13px rgba(84, 164, 255, .45))
+      drop-shadow(0 15px 22px rgba(0, 0, 0, .42));
+  }
+
+  .about-space-icon img {
+    display: block;
+    width: 88%;
+    height: 88%;
+    object-fit: contain;
+    object-position: center;
+    filter:
+      drop-shadow(0 0 13px rgba(84, 164, 255, .45))
+      drop-shadow(0 15px 22px rgba(0, 0, 0, .42));
+  }
+
+  .space-icon-helmet {
+    transform: translateY(.45rem) scale(1.08);
+  }
+
+  .space-icon-rocket {
+    transform: translateY(-.15rem) scale(1.08);
+  }
+
+  .space-icon-moon {
+    transform: translateY(.05rem) scale(1.08);
+  }
+
+  .space-icon-dish {
+    transform: translateY(.35rem) scale(1.06);
+  }
+
+  .space-icon-planet {
+    transform: translateY(.2rem) scale(1.12);
+  }
+
+  .about-space-icon .icon-fill-shell,
+  .about-space-icon .icon-fin,
+  .about-space-icon .icon-detail {
+    stroke: rgba(246, 251, 255, .76);
+    stroke-width: 2;
+  }
+
+  .about-space-icon .icon-detail {
+    fill: #697789;
+  }
+
+  .about-space-icon .icon-shadow {
+    fill: rgba(2, 8, 20, .34);
+    stroke: none;
+  }
+
+  .about-space-icon .icon-highlight,
+  .about-space-icon .moon-ridge,
+  .about-space-icon .planet-band {
+    fill: none;
+    stroke: rgba(255, 255, 255, .42);
+    stroke-width: 2.1;
+  }
+
+  .about-space-icon .icon-stroke {
+    fill: none;
+    stroke: rgba(238, 247, 255, .82);
+    stroke-width: 2.2;
+  }
+
+  .about-space-icon .icon-blue-glow {
+    filter: drop-shadow(0 0 15px rgba(84, 164, 255, .8));
+  }
+
+  .about-space-icon .icon-fin {
+    fill: #778599;
+  }
+
+  .about-space-icon .icon-node {
+    fill: #dce8f4;
+    stroke: rgba(255, 255, 255, .7);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 14px rgba(84, 164, 255, .85));
+  }
+
+  .about-space-icon .moon-crater {
+    fill: rgba(43, 52, 64, .48);
+    stroke: rgba(255, 255, 255, .16);
+    stroke-width: 1.4;
+  }
+
+  .about-space-value h3 {
+    margin: 0;
+    align-self: start;
+    color: #ffffff;
+    font-size: clamp(1.2rem, 1.42vw, 1.48rem);
+    font-weight: 850;
+    line-height: 1.08;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .about-space-value > span {
+    display: block;
+    width: 2.75rem;
+    height: 1px;
+    align-self: start;
+    margin: .72rem 0 0;
+    background: linear-gradient(90deg, transparent, #54a4ff 18%, #54a4ff 82%, transparent);
+    box-shadow: 0 0 14px rgba(84, 164, 255, .68);
+  }
+
+  .about-space-value p {
+    max-width: 16.35rem;
+    margin: 0;
+    align-self: start;
+    color: rgba(231, 238, 249, .68);
+    font-size: clamp(.9rem, .92vw, .98rem);
+    line-height: 1.68;
+  }
+
+  .about-values-section {
+    background:
+      radial-gradient(circle at 16% 24%, rgba(31, 111, 235, .09), transparent 24rem),
+      radial-gradient(circle at 84% 70%, rgba(84, 164, 255, .11), transparent 25rem),
+      linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  }
+
+  .about-standards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.1rem, 2.4vw, 1.75rem);
+    margin-top: clamp(2.25rem, 4vw, 3.5rem);
+  }
+
+  .about-standard-feature {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    row-gap: .85rem;
+    min-height: 17.5rem;
+    padding: clamp(1.55rem, 3vw, 2.35rem);
+    overflow: hidden;
+    border: 1px solid rgba(31, 111, 235, .11);
+    border-radius: 8px;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, .96) 0%, rgba(248, 252, 255, .92) 100%);
+    box-shadow: 0 20px 55px rgba(15, 23, 42, .08);
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+
+  .about-standard-feature::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: linear-gradient(180deg, #54a4ff, rgba(31, 111, 235, .2));
+  }
+
+  .about-standard-feature::after {
+    content: "";
+    position: absolute;
+    right: -4rem;
+    top: -5rem;
+    width: 12rem;
+    height: 12rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(84, 164, 255, .16), transparent 62%);
+    pointer-events: none;
+  }
+
+  .about-standard-feature:hover {
+    transform: translateY(-3px);
+    border-color: rgba(31, 111, 235, .22);
+    box-shadow: 0 28px 70px rgba(15, 23, 42, .12);
+  }
+
+  .about-standard-feature h3 {
+    position: relative;
+    z-index: 1;
+    max-width: 24rem;
+    margin: 0;
+    color: #071527;
+    font-size: clamp(1.24rem, 1.6vw, 1.65rem);
+    line-height: 1.18;
+    letter-spacing: 0;
+  }
+
+  .about-standard-feature p {
+    position: relative;
+    z-index: 1;
+    max-width: 38rem;
+    margin: 0;
+    color: #475569;
+    font-size: clamp(1rem, 1.12vw, 1.08rem);
+    line-height: 1.72;
+  }
+
+  .about-expertise-card h3 {
+    color: #071527;
+  }
+
+  .about-choice-section {
+    background: #071527;
+    color: white;
+  }
+
+  .about-choice-panel {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: stretch;
+    padding: clamp(1rem, 2vw, 1.35rem);
+    border: 1px solid rgba(84, 164, 255, .22);
+    border-radius: 8px;
+    background:
+      radial-gradient(circle at 12% 15%, rgba(84, 164, 255, .18), transparent 28%),
+      linear-gradient(135deg, #071527 0%, #092a53 100%);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .22);
+  }
+
+  .about-choice-copy {
+    padding: clamp(2rem, 5vw, 4rem);
+  }
+
+  .about-choice-copy h2 {
+    color: white;
+  }
+
+  .about-choice-copy p:not(.eyebrow) {
+    color: rgba(255, 255, 255, .82);
+  }
+
+  .about-choice-list {
+    display: grid;
+    gap: 1rem;
+    margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-choice-list li {
+    position: relative;
+    padding-left: 2rem;
+    color: rgba(255, 255, 255, .92);
+    font-weight: 750;
+    line-height: 1.55;
+  }
+
+  .about-choice-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .25rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 999px;
+    background: rgba(84, 164, 255, .18);
+    box-shadow: inset 0 0 0 1px rgba(84, 164, 255, .32);
+  }
+
+  .about-choice-list li::after {
+    content: "";
+    position: absolute;
+    left: .36rem;
+    top: .58rem;
+    width: .38rem;
+    height: .22rem;
+    border-left: 2px solid #54a4ff;
+    border-bottom: 2px solid #54a4ff;
+    transform: rotate(-45deg);
+  }
+
+  .about-choice-image {
+    min-height: clamp(28rem, 40vw, 39rem);
+  }
+
+  .about-choice-image img {
+    object-position: center;
+  }
+
+  .about-expertise-section {
+    background:
+      radial-gradient(circle at 50% 5%, rgba(84, 164, 255, .08), transparent 28rem),
+      linear-gradient(180deg, #ffffff 0%, #f8fbff 48%, #ffffff 100%);
+  }
+
+  .about-expertise-header {
+    display: block;
+    max-width: 47rem;
+    margin: 0 auto clamp(2.35rem, 4.8vw, 3.65rem);
+    text-align: center;
+  }
+
+  .about-expertise-header h2 {
+    max-width: 42rem;
+    margin-inline: auto;
+    color: #071527;
+    font-size: clamp(2.7rem, 4.6vw, 4.75rem);
+    line-height: .98;
+    letter-spacing: 0;
+  }
+
+  .about-expertise-header p:not(.eyebrow) {
+    max-width: 38rem;
+    margin-inline: auto;
+    color: #475569;
+    font-size: clamp(1rem, 1.28vw, 1.18rem);
+    line-height: 1.68;
+  }
+
+  .about-expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.35vw, 1.9rem);
+  }
+
+  .about-expertise-card {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: clamp(.8rem, 1.35vw, 1.05rem);
+    justify-items: center;
+    min-height: clamp(21rem, 24vw, 24.5rem);
+    padding: clamp(2rem, 3.3vw, 2.8rem) clamp(1.45rem, 2.6vw, 2.25rem);
+    border: 1px solid rgba(31, 111, 235, .12);
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+    background:
+      radial-gradient(circle at 50% 7%, rgba(84, 164, 255, .12), transparent 10.5rem),
+      linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, .9) inset,
+      0 16px 40px rgba(15, 23, 42, .055);
+    text-align: center;
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+
+  .about-expertise-card:hover,
+  .about-expertise-card:focus {
+    border-color: rgba(31, 111, 235, .22);
+    transform: translateY(-3px);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, .95) inset,
+      0 22px 56px rgba(15, 23, 42, .1);
+  }
+
+  .about-expertise-card-top {
+    display: grid;
+    justify-items: center;
+    gap: clamp(1rem, 1.6vw, 1.25rem);
+  }
+
+  .about-expertise-icon {
+    display: grid;
+    place-items: center;
+    width: clamp(6.6rem, 8vw, 7.85rem);
+    height: clamp(6.6rem, 8vw, 7.85rem);
+    overflow: hidden;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 42% 30%, rgba(255, 255, 255, .98), rgba(231, 244, 255, .96) 47%, rgba(31, 111, 235, .1) 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(31, 111, 235, .16),
+      inset 0 16px 32px rgba(255, 255, 255, .72),
+      0 0 0 9px rgba(31, 111, 235, .035),
+      0 16px 34px rgba(31, 111, 235, .14);
+  }
+
+  .about-expertise-icon img {
+    display: block;
+    width: 52%;
+    height: 52%;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 6px 12px rgba(31, 111, 235, .16));
+  }
+
+  .about-expertise-card span {
+    max-width: 14rem;
+    color: var(--blue);
+    font-size: .7rem;
+    font-weight: 950;
+    letter-spacing: .13em;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+
+  .about-expertise-card h3 {
+    max-width: 21rem;
+    margin: 0;
+    color: #071527;
+    font-size: clamp(1.28rem, 1.65vw, 1.58rem);
+    line-height: 1.14;
+    letter-spacing: 0;
+  }
+
+  .about-expertise-card p {
+    max-width: 21.5rem;
+    margin: 0;
+    color: #475569;
+    font-size: clamp(.94rem, 1.02vw, 1.02rem);
+    line-height: 1.72;
+  }
+
+  @media (max-width: 1100px) {
+    .about-proof-rail {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-standards-grid,
+    .about-expertise-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-space-values-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3rem 0;
+    }
+
+    .about-space-value:nth-child(4)::before {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .about-page-hero-grid,
+    .about-story-grid,
+    .about-choice-panel,
+    .about-expertise-header {
+      grid-template-columns: 1fr;
+    }
+
+    .about-page-hero-copy h1 {
+      max-width: 11ch;
+      font-size: clamp(2.7rem, 12vw, 4.7rem);
+    }
+
+    .about-page-actions,
+    .about-page-actions .button {
+      width: 100%;
+    }
+
+    .about-page-actions {
+      display: grid;
+    }
+
+    .about-page-hero {
+      overflow-x: clip;
+    }
+
+    .about-page-hero-media {
+      overflow: visible;
+    }
+
+    .about-page-hero-media,
+    .about-story-image,
+    .about-choice-image {
+      min-height: 25rem;
+    }
+
+    .about-page-hero-rocket {
+      width: min(48rem, 130%);
+      max-width: none;
+      animation: aboutRocketDriftMobile 18s cubic-bezier(.45, 0, .2, 1) infinite;
+      will-change: transform, opacity;
+    }
+
+    .about-choice-copy {
+      padding: clamp(1.4rem, 5vw, 2rem);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .about-proof-rail,
+    .about-standards-grid,
+    .about-expertise-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-standard-feature {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto;
+      min-height: auto;
+    }
+
+    .about-space-values-section {
+      padding: 4.5rem 0 5rem;
+    }
+
+    .about-space-values-header {
+      margin-bottom: 3.25rem;
+    }
+
+    .about-space-values-header h2 {
+      font-size: clamp(2.6rem, 13vw, 3.7rem);
+    }
+
+    .about-space-values-grid {
+      grid-template-columns: 1fr;
+      gap: 3.25rem;
+    }
+
+    .about-space-value {
+      min-height: auto;
+      padding: 0;
+    }
+
+    .about-space-value + .about-space-value::before {
+      display: none;
+    }
+
+    .about-space-icon {
+      width: 10rem;
+      height: 10rem;
+    }
+
+    .about-space-value p {
+      max-width: 20rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-page-hero-rocket {
+      animation: none;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .about-story-image img {
+      animation: none;
+      transform: none;
+    }
+  }
+</style>

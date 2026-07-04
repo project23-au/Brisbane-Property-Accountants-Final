@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Investor profile">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#d8f0ff"/>
+      <stop offset="1" stop-color="#6aa7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" fill="url(#bg)"/>
+  <circle cx="48" cy="35" r="19" fill="#f7d7bd"/>
+  <path d="M27 90c3-23 39-23 42 0" fill="#132f5f"/>
+  <path d="M28 34c3-19 15-26 30-20 10 4 13 13 10 24-8-8-23-4-40-4Z" fill="#172033"/>
+  <path d="M36 57c7 7 17 7 24 0" fill="none" stroke="#9f5d49" stroke-width="3" stroke-linecap="round"/>
+</svg>

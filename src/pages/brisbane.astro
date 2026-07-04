@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { brisbane, services, url } from '@/data/site';
+import { breadcrumbSchema, localBusinessSchema } from '@/utils/schema';
+
+const title = 'Brisbane Property Accountants | Local Property Tax & Bookkeeping';
+const description = 'Local Brisbane property accountants for investors, landlords and developers. Specialist tax, bookkeeping, CGT, SMSF and development accounting support.';
+const canonical = url('/brisbane/');
+---
+<BaseLayout title={title} description={description} canonical={canonical} schema={[localBusinessSchema('/brisbane/'), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Brisbane', path: '/brisbane/' }])]}>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Brisbane local SEO page</p>
+        <h1>{brisbane.headline}</h1>
+        <p>{brisbane.localAngle}</p>
+        <p>Infinity22 supports property investors across {brisbane.suburbs.join(', ')} and surrounding areas with accounting that is specific to property portfolios.</p>
+      </div>
+      <iframe class="map" title="Google Map of Brisbane" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent(brisbane.mapQuery)}&output=embed`}></iframe>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <p class="eyebrow">Brisbane services</p>
+      <h2>Property accounting support in Brisbane.</h2>
+      <div class="grid">
+        {services.map((service) => (
+          <article class="card">
+            <h3>{service.name}</h3>
+            <p>{service.intro}</p>
+            <a href={`/services/${service.slug}/`}>{service.keyword}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

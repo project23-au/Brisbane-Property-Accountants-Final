@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://infinity22propertyaccountants.deepmindworks.com/sitemap-index.xml

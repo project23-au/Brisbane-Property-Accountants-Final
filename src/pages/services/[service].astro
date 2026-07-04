@@ -1,0 +1,3639 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { brisbane, processSteps, services, url } from '@/data/site';
+import { breadcrumbSchema, faqSchema, localBusinessSchema, serviceSchema } from '@/utils/schema';
+import advisoryImage from '@/assets/images/property-accountants-brisbane-hero.webp';
+import bookkeepingImage from '@/assets/images/property-investor-bookkeeping-brisbane.png';
+import brisbaneImage from '@/assets/images/brisbane-property-investment-accounting.png';
+import { Picture } from 'astro:assets';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { service: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const path = `/services/${service.slug}/`;
+const isPropertyAccountantsBrisbane = service.slug === 'property-accountants-brisbane';
+const isTaxAccountantsPropertyInvestors = service.slug === 'tax-accountants-property-investors';
+const isBookkeepingPropertyInvestors = service.slug === 'bookkeeping-property-investors';
+const isRentalPropertyTax = service.slug === 'rental-property-tax';
+const isCapitalGainsTaxProperty = service.slug === 'property-tax-advisory';
+const isPropertyDevelopmentAccounting = service.slug === 'property-development-accounting';
+const isSmsfPropertyAccounting = service.slug === 'smsf-property-accounting';
+const faqs = [
+  {
+    question: `Who is ${service.name} for?`,
+    answer: `${service.name} is for ${service.audience} who need Brisbane-focused support with property records, tax planning and compliance.`
+  },
+  {
+    question: `Does this service cover Brisbane property investors?`,
+    answer: `Yes. The service is written for Brisbane and Queensland property realities, including local investor activity and property-specific accounting requirements.`
+  }
+];
+const propertyFaqs = [
+  {
+    question: 'What does a property accountant do for Brisbane investors?',
+    answer:
+      'A property accountant helps Brisbane investors keep rental income, deductions, loan records, ownership structures, capital gains planning and portfolio reporting organised around property-specific tax decisions.'
+  },
+  {
+    question: 'Can Infinity22 help with multiple investment properties?',
+    answer:
+      'Yes. Infinity22 supports property investors with single rentals and growing portfolios, including reporting by property, cleaner year-end records and structure-aware tax support.'
+  },
+  {
+    question: 'Do you work with landlords, developers and SMSF property investors?',
+    answer:
+      'Yes. Infinity22 works with Brisbane landlords, property investors, developers and SMSF trustees who need accounting support built around property ownership and investment decisions.'
+  },
+  {
+    question: 'When should I speak with a specialist property accountant?',
+    answer:
+      'It is useful to speak with a specialist before buying, selling, refinancing, changing ownership structures, starting development activity, preparing SMSF property tax administration after licensed advice or organising year-end tax records.'
+  }
+];
+const taxFaqs = [
+  {
+    question: 'What tax support do property investors usually need?',
+    answer:
+      'Property investors often need help with rental income, deductions, interest, depreciation, ownership structures, CGT, GST considerations where relevant and year-end tax preparation.'
+  },
+  {
+    question: 'Can Infinity22 review deductions before tax time?',
+    answer:
+      'Yes. Infinity22 reviews rental property deductions, repairs versus improvements, borrowing costs, depreciation records and agent statements so investors have clearer tax visibility before year end.'
+  },
+  {
+    question: 'Do you help with capital gains tax before selling a property?',
+    answer:
+      'Yes. We help investors estimate CGT exposure, review cost-base records, consider timing issues and prepare supporting documentation before a sale is locked in.'
+  },
+  {
+    question: 'Can tax advice cover multiple properties and entities?',
+    answer:
+      'Yes. We support investors with single properties and larger portfolios, including ownership/entity reviews, loan record checks, GST issues where relevant and portfolio-level reporting.'
+  }
+];
+const bookkeepingFaqs = [
+  {
+    question: 'What bookkeeping support do property investors usually need?',
+    answer:
+      'Property investors usually need clean rental income tracking, expense coding, loan account records, agent statement processing, reconciliations and property-by-property reporting that is ready for their accountant.'
+  },
+  {
+    question: 'Can Infinity22 organise records across multiple rental properties?',
+    answer:
+      'Yes. Infinity22 helps investors separate income, expenses, finance costs and supporting documents by property so the portfolio is easier to review throughout the year.'
+  },
+  {
+    question: 'Do you help prepare records for year-end tax work?',
+    answer:
+      'Yes. We keep bookkeeping records organised during the year so accountant handover is cleaner, rental schedules are easier to prepare and fewer items need to be reconstructed at tax time.'
+  },
+  {
+    question: 'Can you track repairs, maintenance and improvements separately?',
+    answer:
+      'Yes. We help keep repairs, maintenance, capital improvements, loan costs and recurring property expenses separated clearly so your accountant has better records to review.'
+  }
+];
+const rentalPropertyTaxFaqs = [
+  {
+    question: 'What deductions can rental property owners usually review?',
+    answer:
+      'Rental property owners can usually review agent fees, council rates, insurance, interest, repairs, maintenance, body corporate costs, depreciation records and other property expenses that are supported by clean records.'
+  },
+  {
+    question: 'How do repairs and improvements differ for tax?',
+    answer:
+      'Repairs usually restore something that has worn out or broken, while improvements generally add value, change the property or replace an asset in a more substantial way. We help keep these items separated so the tax treatment is easier to support.'
+  },
+  {
+    question: 'Do you help with depreciation schedules?',
+    answer:
+      'Yes. Infinity22 can coordinate depreciation schedule records with your rental property tax work so building write-off and plant and equipment claims are reviewed alongside the rest of your year-end rental schedule.'
+  },
+  {
+    question: 'Can you prepare records for multiple rental properties?',
+    answer:
+      'Yes. We help landlords and property investors organise rental income, agent statements, loan records, deductions and supporting documents by property so multiple rentals are easier to review at tax time.'
+  }
+];
+const capitalGainsTaxFaqs = [
+  {
+    question: 'Do you provide tax advice for property?',
+    answer:
+      'Yes. Infinity22 provides property-focused tax advisory across income tax, ownership structures, deductions, CGT, GST, margin scheme, development, land tax and stamp duty considerations, advance findings and private binding ruling support.'
+  },
+  {
+    question: 'Is property tax advisory different from a tax return?',
+    answer:
+      'Yes. A tax return usually reports what has already happened. Property tax advisory is designed to help you understand the tax consequences before a major decision, such as buying, selling, developing, transferring or restructuring property.'
+  },
+  {
+    question: 'Can you help before I buy or sell a property?',
+    answer:
+      'Yes. Infinity22 can review the property decision before you commit, including ownership structure, income tax treatment, CGT, GST and margin scheme considerations, state tax issues and records needed to support the position.'
+  },
+  {
+    question: 'Do you help with capital gains tax?',
+    answer:
+      'Yes. CGT advice is part of the broader property tax advisory service. Infinity22 can help with cost base records, timing, ownership history, exemptions or concessions that may be relevant, and the likely tax outcome before sale or transfer.'
+  },
+  {
+    question: 'Can you help with property development or subdivision tax?',
+    answer:
+      'Yes. Infinity22 can assist with property development and subdivision tax issues, including reviewing the facts, intention, structure, GST treatment, margin scheme considerations and project timing.'
+  },
+  {
+    question: 'Can Infinity22 advise me on setting up an SMSF?',
+    answer:
+      'No. Infinity22 cannot advise you on whether you should set up an SMSF, whether an SMSF is suitable for you, or whether you should buy property through an SMSF. If SMSF advice is needed, Infinity22 can refer you to a financial planner. Once the correct Statement of Advice has been obtained, Infinity22 can assist with the SMSF setup. If you decide to set it up yourself, Infinity22 can still assist with SMSF tax administration.'
+  },
+  {
+    question: 'Can you help with private binding rulings?',
+    answer:
+      'Yes. Where a property transaction requires greater certainty, Infinity22 can assist with tax position review, GST and margin scheme context, advance findings and private binding ruling support.'
+  },
+  {
+    question: 'Do you advise non-resident property owners?',
+    answer:
+      'Yes. Infinity22 can assist non-resident and overseas property owners with Australian property tax considerations, including rental income, disposal, CGT and transaction-related tax obligations.'
+  }
+];
+const developmentAccountingFaqs = [
+  {
+    question: 'What accounting support do property developers need?',
+    answer:
+      'Property developers usually need feasibility support, project cost tracking, GST and margin scheme review, entity advice, funding records, progress claim support and tax planning across each stage.'
+  },
+  {
+    question: 'Can you help with GST and margin scheme considerations?',
+    answer:
+      'Yes. Infinity22 can review GST treatment, margin scheme considerations, BAS reporting and transaction records before pricing, contracts, settlement or lodgement decisions progress.'
+  },
+  {
+    question: 'Do you support subdivisions and townhouse developments?',
+    answer:
+      'Yes. We support developers with subdivisions, multi-lot projects, townhouse developments and construction-led projects that need cost tracking, GST review and settlement visibility.'
+  },
+  {
+    question: 'How do you help track project profit and cash flow?',
+    answer:
+      'We help organise acquisition costs, construction costs, progress claims, funding, consultant fees, GST, margin scheme context, pre-sale and settlement information so developers can see tax exposure sooner.'
+  }
+];
+const smsfPropertyAccountingFaqs = [
+  {
+    question: 'What records does an SMSF need for property accounting?',
+    answer:
+      'SMSF property accounting usually needs rental statements, bank records, property expenses, loan and interest records, LRBA documents where relevant, member balance information, trustee decision support and documents for annual financial statements and audit workpapers.'
+  },
+  {
+    question: 'Can Infinity22 advise me on setting up an SMSF?',
+    answer:
+      'No. Infinity22 cannot advise you on whether you should set up an SMSF, whether an SMSF is suitable for you, or whether you should buy property through an SMSF. If SMSF advice is needed, Infinity22 can refer you to a financial planner. Once the correct Statement of Advice has been obtained, Infinity22 can assist with the SMSF setup. If you decide to set it up yourself, Infinity22 can still assist with SMSF tax administration.'
+  },
+  {
+    question: 'How do rental income and deductions work inside an SMSF?',
+    answer:
+      'We help prepare the accounting records for SMSF rental income, property expenses, deductions and supporting documents so the fund has clearer tax, ATO reporting and compliance visibility. We keep the support focused on records and reporting rather than financial advice.'
+  },
+  {
+    question: 'Can you prepare audit-ready SMSF property workpapers?',
+    answer:
+      'Yes. We prepare SMSF property workpapers and supporting schedules for rental income, expenses, loans, LRBA records, member balances, ATO reporting inputs and compliance-focused reporting before year-end audit review.'
+  }
+];
+const pageSchema = [
+  localBusinessSchema(path),
+  serviceSchema(service, path),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: service.name, path }]),
+  ...(isPropertyAccountantsBrisbane ? [faqSchema(propertyFaqs)] : []),
+  ...(isTaxAccountantsPropertyInvestors ? [faqSchema(taxFaqs)] : []),
+  ...(isBookkeepingPropertyInvestors ? [faqSchema(bookkeepingFaqs)] : []),
+  ...(isRentalPropertyTax ? [faqSchema(rentalPropertyTaxFaqs)] : []),
+  ...(isCapitalGainsTaxProperty ? [faqSchema(capitalGainsTaxFaqs)] : []),
+  ...(isPropertyDevelopmentAccounting ? [faqSchema(developmentAccountingFaqs)] : []),
+  ...(isSmsfPropertyAccounting ? [faqSchema(smsfPropertyAccountingFaqs)] : [])
+];
+const relatedServices = services.filter((item) => item.slug !== service.slug).slice(0, 3);
+const serviceImageDimensions = {
+  '/images/references/homepage/property-accountants.webp': { width: 578, height: 386 },
+  '/images/references/homepage/tax-accountants.webp': { width: 513, height: 383 },
+  '/images/references/homepage/bookkeeping.webp': { width: 1280, height: 848 },
+  '/images/references/homepage/rental-tax.webp': { width: 900, height: 1350 },
+  '/images/references/homepage/cgt-property.avif': { width: 870, height: 581 },
+  '/images/references/homepage/property-development.webp': { width: 516, height: 384 },
+  '/images/references/homepage/smsf-property.webp': { width: 1100, height: 734 }
+};
+const propertyAccountantsServiceDetails = {
+  'tax-accountants-property-investors': {
+    description:
+      'Tax planning for property investors who need clearer deduction, structure, land tax and year-end planning support.',
+    image: '/images/references/homepage/tax-accountants.webp'
+  },
+  'bookkeeping-property-investors': {
+    description:
+      'Ongoing bookkeeping for rental income, agent statements, loans and recurring property expenses across investor portfolios.',
+    image: '/images/references/homepage/bookkeeping.webp'
+  },
+  'rental-property-tax': {
+    description:
+      'Rental property tax support for landlords who need accurate schedules, deduction capture and clean year-end records.',
+    image: '/images/references/homepage/rental-tax.webp'
+  },
+  'property-tax-advisory': {
+    description:
+      'Property tax advisory for structures, transactions, CGT, GST, margin scheme, rulings and state tax.',
+    image: '/images/references/homepage/cgt-property.avif'
+  },
+  'property-development-accounting': {
+    description:
+      'Development accounting for project costs, GST, margin scheme, funding records and margin visibility.',
+    image: '/images/references/homepage/property-development.webp'
+  },
+  'smsf-property-accounting': {
+    description:
+      'SMSF property accounting for trustees who need audit-ready rental, loan and compliance-focused records.',
+    image: '/images/references/homepage/smsf-property.webp'
+  }
+};
+const propertyAccountantsServiceCarouselCards = services
+  .filter((item) => item.slug !== 'property-accountants-brisbane')
+  .map((item) => ({
+    ...item,
+    ...propertyAccountantsServiceDetails[item.slug as keyof typeof propertyAccountantsServiceDetails]
+  }));
+const propertyAccountantsServiceCarouselRenderCards = [
+  propertyAccountantsServiceCarouselCards[propertyAccountantsServiceCarouselCards.length - 1],
+  ...propertyAccountantsServiceCarouselCards,
+  propertyAccountantsServiceCarouselCards[0]
+];
+const taxInvestorServiceDetails = {
+  'property-accountants-brisbane': {
+    description:
+      'Property accounting for investors, connecting rental records, tax planning and portfolio reporting to better property decisions.',
+    image: '/images/references/homepage/property-accountants.webp'
+  },
+  'bookkeeping-property-investors': {
+    description:
+      'Ongoing bookkeeping for rental income, agent statements, loans and recurring property expenses across investor portfolios.',
+    image: '/images/references/homepage/bookkeeping.webp'
+  },
+  'rental-property-tax': {
+    description:
+      'Rental property tax support for landlords who need accurate schedules, deduction capture and clean year-end records.',
+    image: '/images/references/homepage/rental-tax.webp'
+  },
+  'property-tax-advisory': {
+    description:
+      'Property tax advisory for structures, transactions, CGT, GST, margin scheme, rulings and state tax.',
+    image: '/images/references/homepage/cgt-property.avif'
+  },
+  'property-development-accounting': {
+    description:
+      'Development accounting for project costs, GST, margin scheme, funding records and margin visibility.',
+    image: '/images/references/homepage/property-development.webp'
+  },
+  'smsf-property-accounting': {
+    description:
+      'SMSF property accounting for trustees who need audit-ready rental, loan and compliance-focused records.',
+    image: '/images/references/homepage/smsf-property.webp'
+  }
+};
+const taxInvestorServiceCarouselCards = services
+  .filter((item) => item.slug !== 'tax-accountants-property-investors')
+  .map((item) => ({
+    ...item,
+    ...taxInvestorServiceDetails[item.slug as keyof typeof taxInvestorServiceDetails]
+  }));
+const taxInvestorServiceCarouselRenderCards = [
+  taxInvestorServiceCarouselCards[taxInvestorServiceCarouselCards.length - 1],
+  ...taxInvestorServiceCarouselCards,
+  taxInvestorServiceCarouselCards[0]
+];
+const bookkeepingServiceDetails = {
+  'property-accountants-brisbane': {
+    description:
+      'Property accounting for investors, connecting rental records, tax planning and portfolio reporting to better property decisions.',
+    image: '/images/references/homepage/property-accountants.webp'
+  },
+  'tax-accountants-property-investors': {
+    description:
+      'Tax planning for property investors who need clearer deduction, structure, land tax and year-end planning support.',
+    image: '/images/references/homepage/tax-accountants.webp'
+  },
+  'rental-property-tax': {
+    description:
+      'Rental property tax support for landlords who need accurate schedules, deduction capture and clean year-end records.',
+    image: '/images/references/homepage/rental-tax.webp'
+  },
+  'property-tax-advisory': {
+    description:
+      'Property tax advisory for structures, transactions, CGT, GST, margin scheme, rulings and state tax.',
+    image: '/images/references/homepage/cgt-property.avif'
+  },
+  'property-development-accounting': {
+    description:
+      'Development accounting for project costs, GST, margin scheme, funding records and margin visibility.',
+    image: '/images/references/homepage/property-development.webp'
+  },
+  'smsf-property-accounting': {
+    description:
+      'SMSF property accounting for trustees who need audit-ready rental, loan and compliance-focused records.',
+    image: '/images/references/homepage/smsf-property.webp'
+  }
+};
+const bookkeepingServiceCarouselCards = services
+  .filter((item) => item.slug !== 'bookkeeping-property-investors')
+  .map((item) => ({
+    ...item,
+    ...bookkeepingServiceDetails[item.slug as keyof typeof bookkeepingServiceDetails]
+  }));
+const bookkeepingServiceCarouselRenderCards = [
+  bookkeepingServiceCarouselCards[bookkeepingServiceCarouselCards.length - 1],
+  ...bookkeepingServiceCarouselCards,
+  bookkeepingServiceCarouselCards[0]
+];
+const rentalTaxServiceDetails = {
+  'property-accountants-brisbane': {
+    description:
+      'Property accounting for investors, connecting rental records, tax planning and portfolio reporting to better property decisions.',
+    image: '/images/references/homepage/property-accountants.webp'
+  },
+  'tax-accountants-property-investors': {
+    description:
+      'Tax planning for property investors who need clearer deduction, structure, land tax and year-end planning support.',
+    image: '/images/references/homepage/tax-accountants.webp'
+  },
+  'bookkeeping-property-investors': {
+    description:
+      'Ongoing bookkeeping for rental income, agent statements, loans and recurring property expenses across investor portfolios.',
+    image: '/images/references/homepage/bookkeeping.webp'
+  },
+  'property-tax-advisory': {
+    description:
+      'Property tax advisory for structures, transactions, CGT, GST, margin scheme, rulings and state tax.',
+    image: '/images/references/homepage/cgt-property.avif'
+  },
+  'property-development-accounting': {
+    description:
+      'Development accounting for project costs, GST, margin scheme, funding records and margin visibility.',
+    image: '/images/references/homepage/property-development.webp'
+  },
+  'smsf-property-accounting': {
+    description:
+      'SMSF property accounting for trustees who need audit-ready rental, loan and compliance-focused records.',
+    image: '/images/references/homepage/smsf-property.webp'
+  }
+};
+const rentalTaxServiceCarouselCards = services
+  .filter((item) => item.slug !== 'rental-property-tax')
+  .map((item) => ({
+    ...item,
+    ...rentalTaxServiceDetails[item.slug as keyof typeof rentalTaxServiceDetails]
+  }));
+const rentalTaxServiceCarouselRenderCards = [
+  rentalTaxServiceCarouselCards[rentalTaxServiceCarouselCards.length - 1],
+  ...rentalTaxServiceCarouselCards,
+  rentalTaxServiceCarouselCards[0]
+];
+const capitalGainsServiceDetails = {
+  'property-accountants-brisbane': {
+    description:
+      'Property accounting for investors, connecting rental records, tax planning and portfolio reporting to better property decisions.',
+    image: '/images/references/homepage/property-accountants.webp'
+  },
+  'tax-accountants-property-investors': {
+    description:
+      'Tax planning for property investors who need clearer deduction, structure, land tax and year-end planning support.',
+    image: '/images/references/homepage/tax-accountants.webp'
+  },
+  'bookkeeping-property-investors': {
+    description:
+      'Ongoing bookkeeping for rental income, agent statements, loans and recurring property expenses across investor portfolios.',
+    image: '/images/references/homepage/bookkeeping.webp'
+  },
+  'rental-property-tax': {
+    description:
+      'Rental property tax support for landlords who need accurate schedules, deduction capture and clean year-end records.',
+    image: '/images/references/homepage/rental-tax.webp'
+  },
+  'property-development-accounting': {
+    description:
+      'Development accounting for project costs, GST, margin scheme, funding records and margin visibility.',
+    image: '/images/references/homepage/property-development.webp'
+  },
+  'smsf-property-accounting': {
+    description:
+      'SMSF property accounting for trustees who need audit-ready rental, loan and compliance-focused records.',
+    image: '/images/references/homepage/smsf-property.webp'
+  }
+};
+const capitalGainsServiceCarouselCards = services
+  .filter((item) => item.slug !== 'property-tax-advisory')
+  .map((item) => ({
+    ...item,
+    ...capitalGainsServiceDetails[item.slug as keyof typeof capitalGainsServiceDetails]
+  }));
+const capitalGainsServiceCarouselRenderCards = [
+  capitalGainsServiceCarouselCards[capitalGainsServiceCarouselCards.length - 1],
+  ...capitalGainsServiceCarouselCards,
+  capitalGainsServiceCarouselCards[0]
+];
+const developmentServiceDetails = {
+  'property-accountants-brisbane': {
+    description:
+      'Property accounting for investors, connecting rental records, tax planning and portfolio reporting to better property decisions.',
+    image: '/images/references/homepage/property-accountants.webp'
+  },
+  'tax-accountants-property-investors': {
+    description:
+      'Tax planning for property investors who need clearer deduction, structure, land tax and year-end planning support.',
+    image: '/images/references/homepage/tax-accountants.webp'
+  },
+  'bookkeeping-property-investors': {
+    description:
+      'Ongoing bookkeeping for rental income, agent statements, loans and recurring property expenses across investor portfolios.',
+    image: '/images/references/homepage/bookkeeping.webp'
+  },
+  'rental-property-tax': {
+    description:
+      'Rental property tax support for landlords who need accurate schedules, deduction capture and clean year-end records.',
+    image: '/images/references/homepage/rental-tax.webp'
+  },
+  'property-tax-advisory': {
+    description:
+      'Property tax advisory for structures, transactions, CGT, GST, margin scheme, rulings and state tax.',
+    image: '/images/references/homepage/cgt-property.avif'
+  },
+  'smsf-property-accounting': {
+    description:
+      'SMSF property accounting for trustees who need audit-ready rental, loan and compliance-focused records.',
+    image: '/images/references/homepage/smsf-property.webp'
+  }
+};
+const developmentServiceCarouselCards = services
+  .filter((item) => item.slug !== 'property-development-accounting')
+  .map((item) => ({
+    ...item,
+    ...developmentServiceDetails[item.slug as keyof typeof developmentServiceDetails]
+  }));
+const developmentServiceCarouselRenderCards = [
+  developmentServiceCarouselCards[developmentServiceCarouselCards.length - 1],
+  ...developmentServiceCarouselCards,
+  developmentServiceCarouselCards[0]
+];
+const smsfServiceDetails = {
+  'property-accountants-brisbane': {
+    description:
+      'Property accounting for investors, connecting rental records, tax planning and portfolio reporting to better property decisions.',
+    image: '/images/references/homepage/property-accountants.webp'
+  },
+  'tax-accountants-property-investors': {
+    description:
+      'Tax planning for property investors who need clearer deduction, structure, land tax and year-end planning support.',
+    image: '/images/references/homepage/tax-accountants.webp'
+  },
+  'bookkeeping-property-investors': {
+    description:
+      'Ongoing bookkeeping for rental income, agent statements, loans and recurring property expenses across investor portfolios.',
+    image: '/images/references/homepage/bookkeeping.webp'
+  },
+  'rental-property-tax': {
+    description:
+      'Rental property tax support for landlords who need accurate schedules, deduction capture and clean year-end records.',
+    image: '/images/references/homepage/rental-tax.webp'
+  },
+  'property-tax-advisory': {
+    description:
+      'Property tax advisory for structures, transactions, CGT, GST, margin scheme, rulings and state tax.',
+    image: '/images/references/homepage/cgt-property.avif'
+  },
+  'property-development-accounting': {
+    description:
+      'Development accounting for project costs, GST, margin scheme, funding records and margin visibility.',
+    image: '/images/references/homepage/property-development.webp'
+  }
+};
+const smsfServiceCarouselCards = services
+  .filter((item) => item.slug !== 'smsf-property-accounting')
+  .map((item) => ({
+    ...item,
+    ...smsfServiceDetails[item.slug as keyof typeof smsfServiceDetails]
+  }));
+const smsfServiceCarouselRenderCards = [
+  smsfServiceCarouselCards[smsfServiceCarouselCards.length - 1],
+  ...smsfServiceCarouselCards,
+  smsfServiceCarouselCards[0]
+];
+const rentalRelatedServices = [
+  'tax-accountants-property-investors',
+  'bookkeeping-property-investors',
+  'property-accountants-brisbane',
+  'property-tax-advisory'
+]
+  .map((slug) => services.find((item) => item.slug === slug))
+  .filter((item): item is (typeof services)[number] => Boolean(item));
+const capitalGainsRelatedServices = [
+  'tax-accountants-property-investors',
+  'property-accountants-brisbane',
+  'rental-property-tax',
+  'smsf-property-accounting'
+]
+  .map((slug) => services.find((item) => item.slug === slug))
+  .filter((item): item is (typeof services)[number] => Boolean(item));
+const developmentRelatedServices = [
+  'property-accountants-brisbane',
+  'tax-accountants-property-investors',
+  'bookkeeping-property-investors',
+  'property-tax-advisory'
+]
+  .map((slug) => services.find((item) => item.slug === slug))
+  .filter((item): item is (typeof services)[number] => Boolean(item));
+const smsfRelatedServices = [
+  'property-accountants-brisbane',
+  'tax-accountants-property-investors',
+  'rental-property-tax',
+  'property-tax-advisory'
+]
+  .map((slug) => services.find((item) => item.slug === slug))
+  .filter((item): item is (typeof services)[number] => Boolean(item));
+const investorProblems = [
+  'Rental income and agent statements are reconstructed only at tax time.',
+  'Repairs, improvements, depreciation and borrowing costs are not clearly separated.',
+  'Each property is tracked in isolation, with no clear portfolio-level view.',
+  'Capital gains, land tax and ownership structure questions are left until a transaction is already underway.'
+];
+const reviewAreas = [
+  'Property ownership, entities and loan records',
+  'Rental income, agent statements and recurring expenses',
+  'Deduction treatment, depreciation coordination and year-end tax records',
+  'Capital gains exposure, future sale planning and portfolio reporting'
+];
+const portfolioOutcomes = [
+  'Cleaner records for every property',
+  'More useful reporting before tax time',
+  'Better visibility across cash flow and deductions',
+  'Accounting advice connected to the next portfolio decision'
+];
+const specialistTriggers = [
+  'You are buying another Brisbane investment property.',
+  'You are selling, transferring or refinancing a property.',
+  'Your rental records are spread across agents, banks and spreadsheets.',
+  'You need clearer tax planning before year end.',
+  'Your portfolio now involves entities, SMSF property or development activity.'
+];
+const taxInvestorAudiences = [
+  {
+    title: 'Property investors and landlords',
+    text: 'For investors who want rental income, deductions, interest and year-end tax records reviewed before lodgement.'
+  },
+  {
+    title: 'Growing property portfolios',
+    text: 'For owners managing multiple properties, loans, depreciation schedules, entities and tax decisions across the portfolio.'
+  },
+  {
+    title: 'Buying, selling or restructuring',
+    text: 'For investors who need pre-purchase, pre-sale, GST or ownership-structure tax visibility before committing to the next move.'
+  }
+];
+const taxProblems = [
+  'Rental income, agent statements and loan interest are only reconciled when the tax return is due.',
+  'Repairs, improvements, borrowing costs and depreciation are mixed together without clear tax treatment.',
+  'CGT, GST or margin scheme issues are considered after contracts are underway.',
+  'Entity, ownership and loan records do not line up cleanly across the property portfolio.'
+];
+const taxReviewAreas = [
+  'Rental income, agent statements and deductible expense records',
+  'Interest, loan splits, borrowing costs and private-use adjustments',
+  'Depreciation schedules, repairs versus capital improvements and year-end tax workpapers',
+  'CGT, GST considerations, ownership structures and portfolio-level tax reporting'
+];
+const taxOutcomes = [
+  'Year-round tax visibility',
+  'Cleaner deduction support',
+  'Pre-sale and transaction tax clarity',
+  'Structure-aware investor reporting'
+];
+const taxOutcomeSteps = [
+  [
+    '01',
+    'Year-round tax visibility',
+    'See rental income, deductions, interest, depreciation and likely year-end positions before tax time becomes a scramble.'
+  ],
+  [
+    '02',
+    'Cleaner deduction support',
+    'Keep repairs, improvements, borrowing costs, agent statements and depreciation records organised around supportable claims.'
+  ],
+  [
+    '03',
+    'Pre-sale and transaction clarity',
+    'Understand CGT, GST, ownership considerations and timing issues before a purchase, sale, refinance or restructure is locked in.'
+  ],
+  [
+    '04',
+    'Structure-aware reporting',
+    'Connect the tax position across properties, owners, entities and loans so portfolio decisions are easier to review.'
+  ]
+];
+const taxSpecialistTriggers = [
+  'You are preparing for year-end tax and your records are spread across agents, banks and spreadsheets.',
+  'You are buying, selling or refinancing an investment property.',
+  'You need clarity on repairs, improvements, depreciation or borrowing costs.',
+  'You want CGT, GST or transaction tax clarity before a property sale.',
+  'Your portfolio involves multiple owners, entities, trusts, companies or SMSF property.'
+];
+const bookkeepingAudiences = [
+  {
+    title: 'Single-property landlords',
+    text: 'For owners who want rental income, agent statements, bills, loan records and receipts kept clean from the first property.'
+  },
+  {
+    title: 'Growing property portfolios',
+    text: 'For investors managing several properties, accounts, loans and recurring costs who need reporting that stays organised by asset.'
+  },
+  {
+    title: 'Accountant-ready investors',
+    text: 'For owners whose accountant needs cleaner records, fewer missing documents and a smoother year-end handover.'
+  }
+];
+const bookkeepingProblems = [
+  'Rental income and agent statements are stored separately from the bookkeeping file.',
+  'Repairs, maintenance, capital improvements and recurring expenses are coded inconsistently.',
+  'Loan repayments, interest and redraw activity are not easy to reconcile by property.',
+  'Multiple properties are tracked in one view without clear property-by-property reporting.',
+  'Year-end accountant handover takes too long because receipts, statements and reconciliations need to be rebuilt.'
+];
+const bookkeepingReviewAreas = [
+  'Rental income, agent statements and tenant payment records',
+  'Property expenses, repairs, maintenance and supplier bills',
+  'Interest, loan accounts, finance costs and recurring payments',
+  'Capital improvements, document storage and portfolio reporting'
+];
+const bookkeepingOutcomes = [
+  'Cleaner records by property',
+  'Faster year-end preparation',
+  'Better visibility across income and costs',
+  'Less time spent chasing paperwork'
+];
+const bookkeepingOutcomeSteps = [
+  [
+    '01',
+    'Cleaner records by property',
+    'Keep rental income, agent statements, bills, receipts and supporting documents organised against the right property.'
+  ],
+  [
+    '02',
+    'Faster year-end preparation',
+    'Give your accountant cleaner reconciliations, loan interest records and expense categories before tax deadlines arrive.'
+  ],
+  [
+    '03',
+    'Better income and cost visibility',
+    'Use property-by-property reporting to understand rent, repairs, finance costs, recurring expenses and cash flow sooner.'
+  ],
+  [
+    '04',
+    'Less time chasing paperwork',
+    'Keep bank feeds, cloud files and bookkeeping records in shape so missing statements and receipts do not pile up at year end.'
+  ]
+];
+const bookkeepingSetupTriggers = [
+  'Your rental records are spread across banks, agents, emails and spreadsheets.',
+  'You own more than one property and cannot easily compare income or costs by asset.',
+  'Your accountant regularly asks for missing statements, receipts or loan details.',
+  'You need cleaner records before refinancing, buying again or preparing for year end.',
+  'Your bookkeeping file does not clearly separate repairs, improvements, finance costs and owner payments.'
+];
+const rentalTaxAudiences = [
+  {
+    title: 'Rental property owners',
+    text: 'For owners who want rental income, agent statements, deductions, loan records and year-end rental schedules prepared with more tax clarity.'
+  },
+  {
+    title: 'Property investors with multiple rentals',
+    text: 'For investors managing several properties, interest costs, depreciation schedules, ownership details and supporting records across a broader rental portfolio.'
+  },
+  {
+    title: 'Owners preparing for tax time',
+    text: 'For owners who want repairs, improvements, deductions, agent statements and documents reviewed before year-end pressure turns into a scramble.'
+  }
+];
+const rentalTaxProblems = [
+  'Agent statements, tenant income and property expenses are stored separately until the rental schedule needs to be prepared.',
+  'Repairs, maintenance, improvements and replacement assets are mixed together without a clear tax treatment.',
+  'Interest records, loan splits, redraw activity and borrowing costs are not easy to support by property.',
+  'Depreciation schedules are missing, out of date or not connected to the year-end rental property records.',
+  'Tax preparation starts too late, leaving deductions, receipts and substantiation gaps to be rebuilt under pressure.'
+];
+const rentalTaxReviewAreas = [
+  'Rental income and agent statements',
+  'Interest, loan records and borrowing costs',
+  'Repairs, maintenance, improvements and depreciation',
+  'Private-use adjustments, deductions and year-end workpapers'
+];
+const rentalTaxOutcomes = [
+  'Accurate rental schedules',
+  'Cleaner deduction support',
+  'Better substantiation',
+  'Fewer year-end surprises'
+];
+const rentalTaxOutcomeSteps = [
+  [
+    '01',
+    'Accurate rental schedules',
+    'Bring rental income, agent statements, expenses, ownership details and supporting documents together so year-end schedules are cleaner.'
+  ],
+  [
+    '02',
+    'Cleaner deduction support',
+    'Keep interest, repairs, improvements, depreciation and recurring property costs separated so deduction claims are easier to review.'
+  ],
+  [
+    '03',
+    'Better ATO-ready records',
+    'Prepare agent statements, loan records, receipts and workpapers before substantiation gaps turn into tax-time pressure.'
+  ],
+  [
+    '04',
+    'Fewer year-end surprises',
+    'Review rental property tax positions earlier so deductions, depreciation and ownership issues are easier to plan around.'
+  ]
+];
+const rentalTaxSpecialistTriggers = [
+  'Tax time is approaching.',
+  'You bought a new rental property.',
+  'You refinanced.',
+  'You completed major repairs or renovations.',
+  'Your depreciation schedule changed.',
+  'You manage multiple rental properties.'
+];
+const capitalGainsAudiences = [
+  {
+    title: 'Property investors',
+    text: 'For investors buying, holding, selling or restructuring residential or commercial property and needing tax clarity before making a major decision.'
+  },
+  {
+    title: 'Portfolio landlords',
+    text: 'For landlords managing multiple properties who need advice across income tax, deductions, ownership structures, cash flow and long-term tax outcomes.'
+  },
+  {
+    title: 'Developers and project owners',
+    text: 'For clients undertaking developments, subdivisions or property projects where tax treatment, timing and structure can materially affect the outcome.'
+  },
+  {
+    title: 'SMSF property owners',
+    text: 'For SMSF-held property where tax administration, accounting records and compliance support need to be handled carefully.'
+  },
+  {
+    title: 'Non-resident property owners',
+    text: 'For overseas or returning Australian property owners who need guidance around Australian property tax obligations and transaction outcomes.'
+  },
+  {
+    title: 'Clients selling, transferring or restructuring',
+    text: 'For clients considering a sale, related-party transfer, trust/company change or ownership restructure before committing to the transaction.'
+  }
+];
+const capitalGainsAudienceIcons = [
+  '/images/references/tax advisory/property investors.png',
+  '/images/references/tax advisory/portfolio landlords.png',
+  '/images/references/tax advisory/developers and project owners.png',
+  '/images/references/tax advisory/SMSF.png',
+  '/images/references/tax advisory/non-residents.png',
+  '/images/references/tax advisory/clients selling, transferring or restructuring.png'
+];
+const capitalGainsProblems = [
+  'Buying in the wrong structure without understanding the tax impact.',
+  'Only asking for tax advice after the contract is signed.',
+  'Unclear treatment of income, deductions, interest and holding costs.',
+  'Development or subdivision activity being treated differently than expected.',
+  'CGT, GST, margin scheme or state tax consequences being discovered too late.',
+  'SMSF-held property records not matching tax and compliance requirements.',
+  'Non-resident tax obligations being missed.',
+  'Transfers or restructures creating unexpected tax outcomes.'
+];
+const capitalGainsReviewAreas = [
+  'Ownership and acquisition structure',
+  'Income tax and holding costs',
+  'CGT, GST and disposal planning',
+  'Development and subdivision tax',
+  'State tax considerations',
+  'Rulings and written advice'
+];
+const capitalGainsOutcomes = [
+  'Tax clarity before major property decisions',
+  'Better visibility across income tax, CGT, GST and state tax considerations',
+  'A clearer structure for acquisition, holding, development or disposal',
+  'Written advice that supports confident decision-making',
+  'Reduced risk of tax surprises after the transaction',
+  'Support for complex situations involving SMSFs, non-residents or restructures'
+];
+const capitalGainsOutcomeSteps = [
+  [
+    '01',
+    'Understand the property decision',
+    'We review the transaction, ownership, timeline, entities involved and the outcome you are trying to achieve.'
+  ],
+  [
+    '02',
+    'Identify the tax issues',
+    'We assess income tax, CGT, GST, margin scheme, state tax, SMSF administration, residency or restructure considerations relevant to the situation.'
+  ],
+  [
+    '03',
+    'Provide clear advisory guidance',
+    'You receive practical, property-focused advice so you can understand the tax position before moving forward.'
+  ],
+  [
+    '04',
+    'Support documentation or rulings',
+    'Where needed, we assist with written advice, advance findings, private binding ruling support and implementation handover.'
+  ]
+];
+const capitalGainsSpecialistTriggers = [
+  'You are acquiring property and need structure reviewed.',
+  'You are developing, subdividing or changing use.',
+  'You are selling, transferring or reviewing GST on a transaction.',
+  'You need written advice, advance findings or ruling support.',
+  'You hold property through an SMSF and need tax administration support.',
+  'You are a non-resident or returning Australian property owner.'
+];
+const developmentAudiences = [
+  {
+    title: 'Small and medium developers',
+    text: 'For developers who need feasibility numbers, project cost tracking, GST and margin scheme visibility across acquisition, construction and sale stages.'
+  },
+  {
+    title: 'Subdivision and multi-lot projects',
+    text: 'For projects where site acquisition, civil works, lot releases, funding, GST, margin scheme and entity records need visibility through settlement.'
+  },
+  {
+    title: 'Townhouse and construction-led developments',
+    text: 'For townhouse projects and build-led developments that need margin tracking, GST review, supplier cost control and development tax support.'
+  }
+];
+const developmentProblems = [
+  'Feasibility assumptions are not connected to live project costs, funding, GST or margin scheme treatment.',
+  'Acquisition costs, consultant fees, civil works, construction costs and holding costs are spread across systems without a clear project view.',
+  'GST, margin scheme and BAS treatment are reviewed too late in pricing, contract or settlement decisions.',
+  'Entity structures, funding records and related-party transactions do not line up cleanly with the development plan.',
+  'Progress claims, pre-sales, settlements, profit, cash flow and tax exposure are hard to see until the project is already under pressure.'
+];
+const developmentReviewAreas = [
+  'Land acquisition, build costs and funding records',
+  'GST, BAS and margin scheme position',
+  'Entity structures and development tax planning',
+  'Progress claims, settlements, cash flow and profit tracking'
+];
+const developmentOutcomes = [
+  'Cleaner project cost visibility',
+  'Better GST and margin planning',
+  'Stronger cash-flow reporting',
+  'Clearer profit and compliance tracking'
+];
+const developmentOutcomeSteps = [
+  [
+    '01',
+    'Cleaner project cost visibility',
+    'Track land acquisition, consultants, construction costs, progress claims, holding costs and funding records against the right project stage.'
+  ],
+  [
+    '02',
+    'Better GST and margin planning',
+    'Review GST treatment, margin scheme issues, entity structures and tax planning before pricing, contracts and settlements narrow the options.'
+  ],
+  [
+    '03',
+    'Stronger cash-flow reporting',
+    'Connect finance records, drawdowns, supplier payments, claims and expected settlements so project cash flow is easier to monitor.'
+  ],
+  [
+    '04',
+    'Clearer profit forecasting',
+    'Keep feasibility assumptions, live costs, sale planning and settlement expectations aligned so profit and compliance stay visible.'
+  ]
+];
+const developmentSpecialistTriggers = [
+  'You are assessing project feasibility.',
+  'You are acquiring a development site.',
+  'You are subdividing or creating multiple lots.',
+  'You are planning townhouse construction.',
+  'You need GST or margin scheme clarity.',
+  'Project costs, finance records, progress claims or profit reporting are unclear.'
+];
+const smsfAudiences = [
+  {
+    title: 'SMSF trustees holding property',
+    text: 'For trustees who need property records, member balance support, annual statements and year-end accounting prepared with compliance visibility.'
+  },
+  {
+    title: 'SMSFs with rental income and deductions',
+    text: 'For funds that need rental income, property expenses, loan interest, ATO reporting inputs and supporting documents organised for SMSF reporting.'
+  },
+  {
+    title: 'Funds with limited recourse borrowing arrangements',
+    text: 'For SMSFs with LRBA records, loan balances, interest, repayments and audit documentation that need careful year-end support.'
+  }
+];
+const smsfProblems = [
+  'Rental income, agent statements and SMSF bank records do not reconcile cleanly before year end.',
+  'Property expenses, deductions, loan interest and LRBA records are not supported by clear documentation.',
+  'Related-party transactions or payments are not identified early enough for compliance-focused review.',
+  'Trustee decisions, fund cash flow, ATO reporting inputs and property costs are not visible in one reporting view.',
+  'Annual statement and audit workpapers are prepared late, leaving trustees with missing documents and unclear compliance support.'
+];
+const smsfReviewAreas = [
+  'Rental income, deductions and property expenses',
+  'Loan, interest and LRBA records',
+  'Related-party transactions and compliance risks',
+  'Annual statements, ATO reporting and audit workpapers'
+];
+const smsfOutcomes = [
+  'Audit-ready property records',
+  'Cleaner LRBA support',
+  'Better cash-flow visibility',
+  'Stronger compliance documentation'
+];
+const smsfOutcomeSteps = [
+  [
+    '01',
+    'Audit-ready property records',
+    'Organise SMSF rental income, expenses, ownership records, trustee decisions and supporting documents before lodgement and audit.'
+  ],
+  [
+    '02',
+    'Cleaner LRBA support',
+    'Keep loan balances, interest, repayments, finance records and LRBA documentation connected to annual SMSF financial statements.'
+  ],
+  [
+    '03',
+    'Better fund reporting visibility',
+    'Review property cash flow, member balance support, ATO reporting inputs and year-end workpapers before deadlines compress the review.'
+  ],
+  [
+    '04',
+    'Stronger compliance documentation',
+    'Identify related-party issues, fund compliance records and audit support gaps early so trustees have clearer records before audit.'
+  ]
+];
+const smsfSpecialistTriggers = [
+  'Your SMSF owns a rental property.',
+  'Your fund has an LRBA.',
+  'Rental income or expenses are hard to reconcile.',
+  'Loan and interest records are unclear.',
+  'Related-party dealings need review.',
+  'Annual statement, lodgement or audit preparation is approaching.'
+];
+---
+<BaseLayout
+  title={service.title}
+  description={service.meta}
+  canonical={url(path)}
+  schema={pageSchema}
+>
+  {isPropertyAccountantsBrisbane ? (
+    <>
+      <section class="section property-service-hero property-accountants-hero">
+        <div class="wrap split property-hero-grid">
+          <div class="property-hero-copy">
+            <p class="eyebrow">{service.keyword}</p>
+            <h1>Property accountants for Brisbane investors.</h1>
+            <p class="property-hero-lede">Specialist accounting for rental properties, investor tax decisions and property portfolio reporting across Brisbane and Queensland.</p>
+            <p>Infinity22 helps landlords, developers and property investors organise the financial detail behind each asset, so tax planning, bookkeeping and portfolio decisions are handled with more clarity.</p>
+            <div class="property-hero-actions">
+              <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+            </div>
+          </div>
+          <aside class="property-hero-panel property-accountants-hero-panel" aria-label="Property accounting outcomes">
+            <img src="/images/references/homepage/property-accountants.webp" width="578" height="386" alt="Property accounting documents with rental property model and keys" loading="eager" decoding="async" />
+            <div class="property-proof-card property-accountants-proof-card">
+              <p class="eyebrow">Investor outcomes</p>
+              <ul class="list">
+                {service.outcomes.map((outcome) => <li>{outcome}</li>)}
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <div class="wrap property-trust-strip property-accountants-trust-strip" role="group" aria-label="Property accounting proof points">
+          <span>Rental property tax</span>
+          <span>Portfolio reporting</span>
+          <span>Structure-aware advice</span>
+          <span>Brisbane investor focus</span>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Who this is for</p>
+          <h2>Accounting support for property-led decisions.</h2>
+          <p>Built for Brisbane property investors who need more than generic tax preparation.</p>
+        </div>
+        <div class="wrap property-audience-grid">
+          <article class="card property-audience-card">
+            <div class="icon-badge" aria-hidden="true">
+              <span>
+                <svg viewBox="0 0 24 24">
+                  <path d="m3 10.8 9-7.2 9 7.2" />
+                  <path d="M5 9.6V20h14V9.6" />
+                  <path d="M9.5 20v-6h5v6" />
+                </svg>
+              </span>
+            </div>
+            <h3>Investors and landlords</h3>
+            <p>For owners who need rental income, expenses, deductions, loans and tax records organised clearly across one or more properties.</p>
+          </article>
+          <article class="card property-audience-card">
+            <div class="icon-badge" aria-hidden="true">
+              <span>
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 17.5 9 11.5l4 4L21 7.5" />
+                  <path d="M15 7.5h6v6" />
+                  <path d="M4 21h16" />
+                </svg>
+              </span>
+            </div>
+            <h3>Growing portfolios</h3>
+            <p>For investors balancing cash flow, debt, ownership structures, future purchases and reporting across a broader Brisbane portfolio.</p>
+          </article>
+          <article class="card property-audience-card">
+            <div class="icon-badge" aria-hidden="true">
+              <span>
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 21V7.5A2.5 2.5 0 0 1 6.5 5H17.5A2.5 2.5 0 0 1 20 7.5V21" />
+                  <path d="M8 9h2" />
+                  <path d="M14 9h2" />
+                  <path d="M8 13h2" />
+                  <path d="M14 13h2" />
+                  <path d="M10 21v-4h4v4" />
+                </svg>
+              </span>
+            </div>
+            <h3>Property-led businesses</h3>
+            <p>For developers and property-focused entities that need clean project records, GST and margin scheme awareness connected to commercial decisions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section property-problems-section property-accountants-problems-section">
+        <div class="wrap split">
+          <div class="property-inline-image property-accountants-problem-image">
+            <img src="/images/references/property accountants brisbane/common-investor-problems.webp" width="960" height="1440" alt="Property investor records and accounting review for common portfolio problems" loading="lazy" decoding="async" />
+          </div>
+          <div class="editorial-copy">
+            <p class="eyebrow">Common investor problems</p>
+            <h2>Small record gaps can become expensive property decisions.</h2>
+            <p>Property accounting gets harder when records are only assembled at year end or when each asset is treated as a separate tax task. Infinity22 helps bring the detail together before decisions become urgent.</p>
+            <ul class="list property-problem-card-list">
+              {investorProblems.map((problem) => <li>{problem}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt property-review-section">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">What Infinity22 reviews</p>
+            <h2>A property accounting review built around the portfolio.</h2>
+            <p>We look at the records behind the property, the tax position around ownership and the reporting needed for better decisions across Brisbane investment assets.</p>
+          </div>
+          <div class="property-review-grid">
+            {reviewAreas.map((area) => (
+              <article class="card">
+                <h3>{area}</h3>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt process-flow">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">How it works</p>
+          <h2>A calm process for high-stakes property decisions.</h2>
+        </div>
+        <div class="wrap process-track">
+          {processSteps.map(([number, heading, text]) => (
+            <article>
+              <div class="process-badge" aria-hidden="true">
+                <span>{number}</span>
+                {number === '01' && <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.7.7 2.5a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6.4 6.4l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.6.6 2.5.7a2 2 0 0 1 1.7 2Z"/></svg>}
+                {number === '02' && <svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>}
+                {number === '03' && <svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-4"/><path d="M12 16V9"/><path d="M16 16v-7"/><path d="m8 10 4-3 3 2 5-6"/><path d="M16 3h4v4"/></svg>}
+                {number === '04' && <svg viewBox="0 0 24 24"><path d="m11 17 2 2a3 3 0 0 0 4.2 0l3.6-3.6a3 3 0 0 0 0-4.2l-2.1-2.1a3 3 0 0 0-4.2 0l-.5.5"/><path d="m13 7-2-2a3 3 0 0 0-4.2 0L3.2 8.6a3 3 0 0 0 0 4.2l2.1 2.1a3 3 0 0 0 4.2 0l.5-.5"/><path d="m8 12 8 0"/></svg>}
+              </div>
+              <h3>{heading}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section alt property-specialist-section property-accountants-specialist-section">
+        <div class="wrap split">
+          <div class="property-accountants-specialist-copy">
+            <p class="eyebrow">When to speak with a specialist accountant</p>
+            <h2>Get advice before the decision is already locked in.</h2>
+            <p>Property tax outcomes often depend on timing, records and ownership decisions. A specialist accountant can help you plan earlier and keep the supporting detail in order.</p>
+            <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+          </div>
+          <div class="card property-trigger-card property-accountants-trigger-card">
+            <h3>Planning moments worth reviewing</h3>
+            <ul class="list property-accountants-trigger-list">
+              {specialistTriggers.map((trigger) => <li>{trigger}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section property-faq-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Common questions</p>
+          <h2>Property accounting FAQs.</h2>
+        </div>
+        <div class="wrap property-faq-accordion">
+          {propertyFaqs.map((faq) => (
+            <details class="property-faq-item">
+              <summary>
+                <span>{faq.question}</span>
+                <span class="property-faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="section service-showcase-carousel-section" data-services-carousel>
+        <div class="wrap section-intro centered service-showcase-intro">
+          <p class="eyebrow">EXPLORE MORE SERVICES</p>
+          <h2>More specialist accounting services for property investors</h2>
+          <p>Explore related services designed to support Brisbane property investors with tax planning, bookkeeping, CGT, rental property records, development accounting and SMSF property compliance.</p>
+        </div>
+
+        <div class="service-showcase-shell">
+          <div class="service-showcase-track" data-services-carousel-track role="region" aria-label="Specialist accounting services carousel">
+            {propertyAccountantsServiceCarouselRenderCards.map((service, renderIndex) => {
+              const realIndex = renderIndex === 0
+                ? propertyAccountantsServiceCarouselCards.length - 1
+                : renderIndex === propertyAccountantsServiceCarouselRenderCards.length - 1
+                  ? 0
+                  : renderIndex - 1;
+
+              return (
+                <article class="service-showcase-card" data-services-carousel-card data-real-index={realIndex}>
+                  <div class="service-showcase-image">
+                    <img src={service.image} width={serviceImageDimensions[service.image]?.width} height={serviceImageDimensions[service.image]?.height} alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="service-showcase-content">
+                    <span>{service.shortName}</span>
+                    <h3>{service.name}</h3>
+                    <p>{service.description}</p>
+                    <a href={`/services/${service.slug}/`}>Explore {service.shortName}</a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        <div class="service-showcase-controls" role="group" aria-label="Specialist services carousel controls">
+          <button type="button" class="service-showcase-arrow previous" aria-label="Previous service" data-services-carousel-prev>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/><path d="M9 12h10"/></svg>
+          </button>
+          <div class="service-showcase-dots" role="group" aria-label="Choose a specialist service">
+            {propertyAccountantsServiceCarouselCards.map((service, index) => (
+              <button type="button" aria-label={`Show ${service.name}`} data-services-carousel-dot data-index={index}></button>
+            ))}
+          </div>
+          <button type="button" class="service-showcase-arrow next" aria-label="Next service" data-services-carousel-next>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/><path d="M5 12h10"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="section cta-band">
+        <div class="wrap final-cta">
+          <p class="eyebrow">Strategy session</p>
+          <h2>Bring more clarity to your property numbers.</h2>
+          <p>Work with Brisbane property accountants who understand rental records, tax planning and the financial decisions behind property investment.</p>
+          <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+        </div>
+      </section>
+    </>
+  ) : isTaxAccountantsPropertyInvestors ? (
+    <>
+      <section class="section property-service-hero property-accountants-hero">
+        <div class="wrap split property-hero-grid">
+          <div class="property-hero-copy">
+            <p class="eyebrow">{service.keyword}</p>
+            <h1>Tax accountants for property investors.</h1>
+            <p class="property-hero-lede">Specialist tax planning and compliance support for rental income, deductions, depreciation, CGT and GST considerations where relevant.</p>
+            <p>Infinity22 helps property investors understand the tax detail behind each asset before year end, before a sale or transaction and before the next acquisition.</p>
+            <div class="property-hero-actions">
+              <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+            </div>
+          </div>
+          <aside class="property-hero-panel property-accountants-hero-panel" aria-label="Property investor tax outcomes">
+            <img src="/images/references/homepage/tax-accountants.webp" width="513" height="383" alt="Property investor tax records, rental statements and deduction planning" loading="eager" decoding="async" />
+            <div class="property-proof-card property-accountants-proof-card">
+              <p class="eyebrow">Investor tax outcomes</p>
+              <ul class="list">
+                {service.outcomes.map((outcome) => <li>{outcome}</li>)}
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <div class="wrap property-trust-strip property-accountants-trust-strip" role="group" aria-label="Property investor tax focus areas">
+          <span>Rental deductions</span>
+          <span>CGT and GST review</span>
+          <span>Depreciation support</span>
+          <span>Structure-aware reporting</span>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Who this is for</p>
+          <h2>Tax support for property decisions before they become tax problems.</h2>
+          <p>Built for property investors who want more than a once-a-year rental schedule.</p>
+        </div>
+        <div class="wrap property-audience-grid">
+          {taxInvestorAudiences.map((item, index) => (
+            <article class="card property-audience-card">
+              <div class="icon-badge" aria-hidden="true">
+                <span>
+                  {index === 0 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="m3 10.8 9-7.2 9 7.2" />
+                      <path d="M5 9.6V20h14V9.6" />
+                      <path d="M9.5 20v-6h5v6" />
+                    </svg>
+                  )}
+                  {index === 1 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M3 17.5 9 11.5l4 4L21 7.5" />
+                      <path d="M15 7.5h6v6" />
+                      <path d="M4 21h16" />
+                    </svg>
+                  )}
+                  {index === 2 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M5 20V5h14v15" />
+                      <path d="M8 9h8" />
+                      <path d="M8 13h5" />
+                      <path d="m15 17 2 2 4-5" />
+                    </svg>
+                  )}
+                </span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section property-problems-section property-accountants-problems-section">
+        <div class="wrap split">
+          <div class="property-inline-image property-accountants-problem-image">
+            <img src="/images/references/tax%20accountants/common%20investor%20problems.webp" width="1200" height="799" alt="Rental property tax records, deduction review and investor compliance documents" loading="lazy" decoding="async" />
+          </div>
+          <div class="editorial-copy">
+            <p class="eyebrow">Common investor tax problems</p>
+            <h2>Tax outcomes get harder when the detail is left until lodgement.</h2>
+            <p>Investor tax planning depends on timing, records and classification. Infinity22 helps bring together income, loan, deduction, GST and ownership details before they become year-end pressure.</p>
+            <ul class="list property-problem-card-list">
+              {taxProblems.map((problem) => <li>{problem}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt property-review-section">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">What Infinity22 reviews</p>
+            <h2>A property investor tax review built around the portfolio.</h2>
+            <p>We review the tax records behind each property and the decisions that affect deductions, CGT, GST considerations, ownership structures, loan records and year-end reporting.</p>
+          </div>
+          <div class="property-review-grid">
+            {taxReviewAreas.map((area) => (
+              <article class="card">
+                <h3>{area}</h3>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt process-flow tax-outcomes-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Portfolio tax outcomes</p>
+          <h2>Clearer tax visibility before the next property move.</h2>
+        </div>
+        <div class="wrap process-track">
+          {taxOutcomeSteps.map(([number, heading, text]) => (
+            <article>
+              <div class="process-badge" aria-hidden="true">
+                <span>{number}</span>
+                {number === '01' && <img src="/images/references/tax%20accountants/year-round.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '02' && <img src="/images/references/tax%20accountants/cleaner%20deduction%20support.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '03' && <img src="/images/references/tax%20accountants/pre-sale%20and%20pre-purchase.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '04' && <img src="/images/references/tax%20accountants/structure-aware.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+              </div>
+              <h3>{heading}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section alt property-specialist-section property-accountants-specialist-section">
+        <div class="wrap split">
+          <div class="property-accountants-specialist-copy">
+            <p class="eyebrow">When to speak with a specialist accountant</p>
+            <h2>Get tax advice before the outcome is already set.</h2>
+            <p>Property tax decisions are often shaped by timing, ownership, documentation and the way records are prepared. Early advice can help reduce surprises and support cleaner reporting.</p>
+            <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+          </div>
+          <div class="card property-trigger-card property-accountants-trigger-card">
+            <h3>Tax moments worth reviewing</h3>
+            <ul class="list property-accountants-trigger-list">
+              {taxSpecialistTriggers.map((trigger) => <li>{trigger}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section property-faq-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Common questions</p>
+          <h2>Property investor tax FAQs.</h2>
+        </div>
+        <div class="wrap property-faq-accordion">
+          {taxFaqs.map((faq) => (
+            <details class="property-faq-item">
+              <summary>
+                <span>{faq.question}</span>
+                <span class="property-faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="section service-showcase-carousel-section" data-tax-services-carousel>
+        <div class="wrap section-intro centered service-showcase-intro">
+          <p class="eyebrow">EXPLORE MORE SERVICES</p>
+          <h2>More specialist accounting services for property investors</h2>
+          <p>Explore related services designed to support property investors with bookkeeping, rental property records, CGT, GST considerations, development accounting, SMSF property compliance and portfolio reporting.</p>
+        </div>
+
+        <div class="service-showcase-shell">
+          <div class="service-showcase-track" data-tax-services-carousel-track role="region" aria-label="Specialist accounting services carousel">
+            {taxInvestorServiceCarouselRenderCards.map((service, renderIndex) => {
+              const realIndex = renderIndex === 0
+                ? taxInvestorServiceCarouselCards.length - 1
+                : renderIndex === taxInvestorServiceCarouselRenderCards.length - 1
+                  ? 0
+                  : renderIndex - 1;
+
+              return (
+                <article class="service-showcase-card" data-tax-services-carousel-card data-real-index={realIndex}>
+                  <div class="service-showcase-image">
+                    <img src={service.image} width={serviceImageDimensions[service.image]?.width} height={serviceImageDimensions[service.image]?.height} alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="service-showcase-content">
+                    <span>{service.shortName}</span>
+                    <h3>{service.name}</h3>
+                    <p>{service.description}</p>
+                    <a href={`/services/${service.slug}/`}>Explore {service.shortName}</a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        <div class="service-showcase-controls" role="group" aria-label="Specialist services carousel controls">
+          <button type="button" class="service-showcase-arrow previous" aria-label="Previous service" data-tax-services-carousel-prev>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/><path d="M9 12h10"/></svg>
+          </button>
+          <div class="service-showcase-dots" role="group" aria-label="Choose a specialist service">
+            {taxInvestorServiceCarouselCards.map((service, index) => (
+              <button type="button" aria-label={`Show ${service.name}`} data-tax-services-carousel-dot data-index={index}></button>
+            ))}
+          </div>
+          <button type="button" class="service-showcase-arrow next" aria-label="Next service" data-tax-services-carousel-next>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/><path d="M5 12h10"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="section cta-band">
+        <div class="wrap final-cta">
+          <p class="eyebrow">Investor tax strategy</p>
+          <h2>Get clearer tax visibility before the next property decision.</h2>
+          <p>Work with tax accountants who understand rental income, deductions, depreciation, CGT, GST considerations, ownership structures and the compliance detail behind property investment.</p>
+          <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+        </div>
+      </section>
+    </>
+  ) : isBookkeepingPropertyInvestors ? (
+    <>
+      <section class="section property-service-hero property-accountants-hero">
+        <div class="wrap split property-hero-grid">
+          <div class="property-hero-copy">
+            <p class="eyebrow">{service.keyword}</p>
+            <h1>Bookkeeping for property investors.</h1>
+            <p class="property-hero-lede">Property-focused bookkeeping for rental income, agent statements, bank feeds, loan interest, expense records and year-end reporting.</p>
+            <p>Infinity22 keeps the bookkeeping behind each rental property organised throughout the year, so investors can see cleaner records, accountants receive better handovers and tax time does not become a reconstruction exercise.</p>
+            <div class="property-hero-actions">
+              <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+            </div>
+          </div>
+          <aside class="property-hero-panel property-accountants-hero-panel" aria-label="Property investor bookkeeping outcomes">
+            <img src="/images/references/bookkeeping/common%20bookkeping%20problems.webp" width="1200" height="701" alt="Property investor bookkeeping records, bank feeds and rental property reports" loading="eager" decoding="async" />
+            <div class="property-proof-card property-accountants-proof-card">
+              <p class="eyebrow">Bookkeeping outcomes</p>
+              <ul class="list">
+                {service.outcomes.map((outcome) => <li>{outcome}</li>)}
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <div class="wrap property-trust-strip property-accountants-trust-strip" role="group" aria-label="Property investor bookkeeping focus areas">
+          <span>Rental income tracking</span>
+          <span>Bank feed reconciliation</span>
+          <span>Loan interest records</span>
+          <span>Accountant-ready reports</span>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Who this is for</p>
+          <h2>Bookkeeping support for cleaner property records.</h2>
+          <p>Built for property investors who want accurate rental records before tax time arrives.</p>
+        </div>
+        <div class="wrap property-audience-grid">
+          {bookkeepingAudiences.map((item, index) => (
+            <article class="card property-audience-card">
+              <div class="icon-badge" aria-hidden="true">
+                <span>
+                  {index === 0 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="m3 10.8 9-7.2 9 7.2" />
+                      <path d="M5 9.6V20h14V9.6" />
+                      <path d="M9.5 20v-6h5v6" />
+                    </svg>
+                  )}
+                  {index === 1 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M3 17.5 9 11.5l4 4L21 7.5" />
+                      <path d="M15 7.5h6v6" />
+                      <path d="M4 21h16" />
+                    </svg>
+                  )}
+                  {index === 2 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M6 4h12v16H6z" />
+                      <path d="M9 8h6" />
+                      <path d="M9 12h6" />
+                      <path d="M9 16h3" />
+                    </svg>
+                  )}
+                </span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section property-problems-section property-accountants-problems-section">
+        <div class="wrap split">
+          <div class="property-inline-image property-accountants-problem-image">
+            <img src="/images/references/bookkeeping/common%20bookkeping%20problems.webp" width="1200" height="701" alt="Property investor bookkeeping review with rental statements, expenses and reports" loading="lazy" decoding="async" />
+          </div>
+          <div class="editorial-copy">
+            <p class="eyebrow">Common bookkeeping problems</p>
+            <h2>Property records become harder to trust when the detail is scattered.</h2>
+            <p>Investor bookkeeping needs more than transaction matching. The file should show which property earned the income, which costs belong to each asset and what your accountant still needs before year end.</p>
+            <ul class="list property-problem-card-list">
+              {bookkeepingProblems.map((problem) => <li>{problem}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt property-review-section">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">What Infinity22 reviews</p>
+            <h2>Bookkeeping records prepared for reporting, reconciliation and handover.</h2>
+            <p>We organise the income, expense, loan, bank feed and document detail behind each property so portfolio reporting stays useful throughout the year.</p>
+          </div>
+          <div class="property-review-grid">
+            {bookkeepingReviewAreas.map((area) => (
+              <article class="card">
+                <h3>{area}</h3>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt process-flow bookkeeping-outcomes-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Portfolio bookkeeping outcomes</p>
+          <h2>Cleaner records before your accountant needs them.</h2>
+        </div>
+        <div class="wrap process-track">
+          {bookkeepingOutcomeSteps.map(([number, heading, text]) => (
+            <article>
+              <div class="process-badge" aria-hidden="true">
+                <span>{number}</span>
+                {number === '01' && <img src="/images/references/bookkeeping/cleaner%20records.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '02' && <img src="/images/references/bookkeeping/fast%20year-end%20preparation.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '03' && <img src="/images/references/bookkeeping/better%20income%20and%20cost.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '04' && <img src="/images/references/bookkeeping/less%20time%20chasing%20paperwork.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+              </div>
+              <h3>{heading}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section alt property-specialist-section property-accountants-specialist-section">
+        <div class="wrap split">
+          <div class="property-accountants-specialist-copy">
+            <p class="eyebrow">When to speak with a specialist accountant</p>
+            <h2>Fix the record gaps before year end turns them into pressure.</h2>
+            <p>Cleaner bookkeeping gives your accountant better information and gives you better visibility across income, costs, loans and documents while there is still time to tidy the file.</p>
+            <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+          </div>
+          <div class="card property-trigger-card property-accountants-trigger-card">
+            <h3>Bookkeeping moments worth reviewing</h3>
+            <ul class="list property-accountants-trigger-list">
+              {bookkeepingSetupTriggers.map((trigger) => <li>{trigger}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section property-faq-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Common questions</p>
+          <h2>Property bookkeeping FAQs.</h2>
+        </div>
+        <div class="wrap property-faq-accordion">
+          {bookkeepingFaqs.map((faq) => (
+            <details class="property-faq-item">
+              <summary>
+                <span>{faq.question}</span>
+                <span class="property-faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="section service-showcase-carousel-section" data-services-carousel>
+        <div class="wrap section-intro centered service-showcase-intro">
+          <p class="eyebrow">EXPLORE MORE SERVICES</p>
+          <h2>More specialist accounting services for property investors</h2>
+          <p>Explore related services designed to support property investors with tax planning, rental property records, CGT planning, development accounting, SMSF property compliance and portfolio-level reporting.</p>
+        </div>
+
+        <div class="service-showcase-shell">
+          <div class="service-showcase-track" role="region" aria-label="Specialist accounting services carousel">
+            {bookkeepingServiceCarouselRenderCards.map((service, renderIndex) => {
+              const realIndex = renderIndex === 0
+                ? bookkeepingServiceCarouselCards.length - 1
+                : renderIndex === bookkeepingServiceCarouselRenderCards.length - 1
+                  ? 0
+                  : renderIndex - 1;
+
+              return (
+                <article class="service-showcase-card" data-real-index={realIndex}>
+                  <div class="service-showcase-image">
+                    <img src={service.image} width={serviceImageDimensions[service.image]?.width} height={serviceImageDimensions[service.image]?.height} alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="service-showcase-content">
+                    <span>{service.shortName}</span>
+                    <h3>{service.name}</h3>
+                    <p>{service.description}</p>
+                    <a href={`/services/${service.slug}/`}>Explore {service.shortName}</a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        <div class="service-showcase-controls" role="group" aria-label="Specialist services carousel controls">
+          <button type="button" class="service-showcase-arrow previous" aria-label="Previous service">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/><path d="M9 12h10"/></svg>
+          </button>
+          <div class="service-showcase-dots" role="group" aria-label="Choose a specialist service">
+            {bookkeepingServiceCarouselCards.map((service, index) => (
+              <button type="button" aria-label={`Show ${service.name}`} data-index={index}></button>
+            ))}
+          </div>
+          <button type="button" class="service-showcase-arrow next" aria-label="Next service">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/><path d="M5 12h10"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="section cta-band">
+        <div class="wrap final-cta">
+          <p class="eyebrow">Investor bookkeeping review</p>
+          <h2>Make your property records easier to trust before year end.</h2>
+          <p>Work with property-focused bookkeepers who understand rental income, agent statements, bank feeds, expense coding, loan interest, reconciliations and accountant-ready reporting.</p>
+          <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+        </div>
+      </section>
+    </>
+  ) : isRentalPropertyTax ? (
+    <>
+      <section class="section property-service-hero property-accountants-hero">
+        <div class="wrap split property-hero-grid">
+          <div class="property-hero-copy">
+            <p class="eyebrow">{service.keyword}</p>
+            <h1>Rental property tax accounting.</h1>
+            <p class="property-hero-lede">Specialist rental property tax accounting for income, deductions, loan interest, depreciation, repairs, improvements and ATO-ready records.</p>
+            <p>Infinity22 helps landlords and property investors organise the tax detail behind each rental property, so agent statements, deductions, loan records, ownership details and year-end schedules are easier to review before lodgement.</p>
+            <div class="property-hero-actions">
+              <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+            </div>
+          </div>
+          <aside class="property-hero-panel property-accountants-hero-panel rental-tax-hero-panel" aria-label="Rental property tax outcomes">
+            <img src="/images/references/homepage/rental-tax.webp" width="900" height="1350" alt="Rental property tax records, agent statements and deduction schedules" loading="eager" decoding="async" />
+            <div class="property-proof-card property-accountants-proof-card">
+              <p class="eyebrow">Rental tax outcomes</p>
+              <ul class="list">
+                {service.outcomes.map((outcome) => <li>{outcome}</li>)}
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <div class="wrap property-trust-strip property-accountants-trust-strip" role="group" aria-label="Rental property tax focus areas">
+          <span>Rental schedules</span>
+          <span>Deduction support</span>
+          <span>Loan interest records</span>
+          <span>ATO-ready workpapers</span>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Who this is for</p>
+          <h2>Rental tax support for landlords who want cleaner records.</h2>
+          <p>Built for property owners who want rental income, deductions, ownership details and year-end tax records handled with more precision.</p>
+        </div>
+        <div class="wrap property-audience-grid">
+          {rentalTaxAudiences.map((item, index) => (
+            <article class="card property-audience-card">
+              <div class="icon-badge" aria-hidden="true">
+                <span>
+                  {index === 0 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="m3 10.8 9-7.2 9 7.2" />
+                      <path d="M5 9.6V20h14V9.6" />
+                      <path d="M9.5 20v-6h5v6" />
+                    </svg>
+                  )}
+                  {index === 1 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M4 20V6h6v14" />
+                      <path d="M14 20V4h6v16" />
+                      <path d="M2 20h20" />
+                      <path d="M7 9h.1" />
+                      <path d="M7 13h.1" />
+                      <path d="M17 8h.1" />
+                      <path d="M17 12h.1" />
+                    </svg>
+                  )}
+                  {index === 2 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M6 4h12v16H6z" />
+                      <path d="M9 8h6" />
+                      <path d="M9 12h6" />
+                      <path d="M9 16h3" />
+                    </svg>
+                  )}
+                </span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section property-problems-section property-accountants-problems-section">
+        <div class="wrap split">
+          <div class="property-inline-image property-accountants-problem-image">
+            <img src="/images/references/homepage/rental-tax.webp" width="900" height="1350" alt="Rental property tax review with agent statements, deductions and loan records" loading="lazy" decoding="async" />
+          </div>
+          <div class="editorial-copy">
+            <p class="eyebrow">Common rental property tax problems</p>
+            <h2>Rental schedules become harder when the detail is scattered.</h2>
+            <p>Rental property tax accounting depends on clean records and clear classification. Infinity22 helps bring agent statements, interest records, depreciation, repairs versus improvements and deduction support together before year end becomes urgent.</p>
+            <ul class="list property-problem-card-list">
+              {rentalTaxProblems.map((problem) => <li>{problem}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt property-review-section">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">What Infinity22 reviews</p>
+            <h2>A rental property tax review built around ATO-ready records.</h2>
+            <p>We review the income, expense, loan, depreciation, repairs, ownership and substantiation detail behind each rental property so your tax records are easier to support and easier to lodge.</p>
+          </div>
+          <div class="property-review-grid">
+            {rentalTaxReviewAreas.map((area) => (
+              <article class="card">
+                <h3>{area}</h3>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt process-flow rental-tax-outcomes-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Rental tax outcomes</p>
+          <h2>Cleaner rental records before the tax return is due.</h2>
+        </div>
+        <div class="wrap process-track">
+          {rentalTaxOutcomeSteps.map(([number, heading, text]) => (
+            <article>
+              <div class="process-badge" aria-hidden="true">
+                <span>{number}</span>
+                {number === '01' && <img src="/images/references/rental%20property/accurate%20rental%20schedules.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '02' && <img src="/images/references/rental%20property/cleaner%20deduction%20support.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '03' && <img src="/images/references/rental%20property/Better%20ATO.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '04' && <img src="/images/references/rental%20property/fewer%20year-end%20surprises.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+              </div>
+              <h3>{heading}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section alt property-specialist-section property-accountants-specialist-section">
+        <div class="wrap split">
+          <div class="property-accountants-specialist-copy">
+            <p class="eyebrow">When to speak with a specialist accountant</p>
+            <h2>Review the rental tax detail before it becomes year-end pressure.</h2>
+            <p>Rental property tax outcomes are easier to support when income, loan interest, repairs, improvements, depreciation, ownership details and documents are reviewed before lodgement deadlines are close.</p>
+            <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+          </div>
+          <div class="card property-trigger-card property-accountants-trigger-card">
+            <h3>Rental tax moments worth reviewing</h3>
+            <ul class="list property-accountants-trigger-list">
+              {rentalTaxSpecialistTriggers.map((trigger) => <li>{trigger}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section property-faq-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Common questions</p>
+          <h2>Rental property tax FAQs.</h2>
+        </div>
+        <div class="wrap property-faq-accordion">
+          {rentalPropertyTaxFaqs.map((faq) => (
+            <details class="property-faq-item">
+              <summary>
+                <span>{faq.question}</span>
+                <span class="property-faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="section service-showcase-carousel-section" data-services-carousel>
+        <div class="wrap section-intro centered service-showcase-intro">
+          <p class="eyebrow">EXPLORE MORE SERVICES</p>
+          <h2>More specialist accounting services for property investors</h2>
+          <p>Explore related services designed to support property investors with tax planning, bookkeeping, CGT, development accounting, SMSF property compliance and portfolio-level reporting.</p>
+        </div>
+
+        <div class="service-showcase-shell">
+          <div class="service-showcase-track" role="region" aria-label="Specialist accounting services carousel">
+            {rentalTaxServiceCarouselRenderCards.map((service, renderIndex) => {
+              const realIndex = renderIndex === 0
+                ? rentalTaxServiceCarouselCards.length - 1
+                : renderIndex === rentalTaxServiceCarouselRenderCards.length - 1
+                  ? 0
+                  : renderIndex - 1;
+
+              return (
+                <article class="service-showcase-card" data-real-index={realIndex}>
+                  <div class="service-showcase-image">
+                    <img src={service.image} width={serviceImageDimensions[service.image]?.width} height={serviceImageDimensions[service.image]?.height} alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="service-showcase-content">
+                    <span>{service.shortName}</span>
+                    <h3>{service.name}</h3>
+                    <p>{service.description}</p>
+                    <a href={`/services/${service.slug}/`}>Explore {service.shortName}</a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        <div class="service-showcase-controls" role="group" aria-label="Specialist services carousel controls">
+          <button type="button" class="service-showcase-arrow previous" aria-label="Previous service">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/><path d="M9 12h10"/></svg>
+          </button>
+          <div class="service-showcase-dots" role="group" aria-label="Choose a specialist service">
+            {rentalTaxServiceCarouselCards.map((service, index) => (
+              <button type="button" aria-label={`Show ${service.name}`} data-index={index}></button>
+            ))}
+          </div>
+          <button type="button" class="service-showcase-arrow next" aria-label="Next service">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/><path d="M5 12h10"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="section cta-band">
+        <div class="wrap final-cta">
+          <p class="eyebrow">Rental property tax accounting</p>
+          <h2>Get your rental property tax records ready before year end.</h2>
+          <p>Work with rental property tax accountants who understand rental income, agent statements, deductions, repairs versus improvements, depreciation, loan interest, ownership structures and ATO-ready substantiation.</p>
+          <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+        </div>
+      </section>
+    </>
+  ) : isCapitalGainsTaxProperty ? (
+    <>
+      <section class="section property-service-hero property-accountants-hero">
+        <div class="wrap split property-hero-grid">
+          <div class="property-hero-copy">
+            <p class="eyebrow">{service.keyword}</p>
+            <h1>Property Tax Advisory for Brisbane Investors.</h1>
+            <p class="property-hero-lede">Property decisions can create tax consequences long before a return is lodged. Infinity22 provides strategic property tax advisory for investors, developers, landlords and SMSF property owners.</p>
+            <p>Get clear guidance around structure, income tax, CGT, GST, margin scheme, state tax considerations, rulings, transfers, restructures and complex property tax decisions.</p>
+            <div class="property-hero-actions">
+              <a class="button accent" href="/book-consultation/">Book a Property Tax Advisory Call</a>
+            </div>
+          </div>
+          <aside class="property-hero-panel property-accountants-hero-panel" aria-label="Property tax advisory outcomes">
+            <img src="/images/references/homepage/cgt-property.avif" width="870" height="581" alt="Property tax advisory records, property transaction documents and tax position notes" loading="eager" decoding="async" />
+            <div class="property-proof-card property-accountants-proof-card">
+              <p class="eyebrow">Advisory outcomes</p>
+              <ul class="list">
+                {service.outcomes.map((outcome) => <li>{outcome}</li>)}
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <div class="wrap property-trust-strip property-accountants-trust-strip property-tax-advisory-trust-strip" role="group" aria-label="Property tax advisory focus areas">
+          <span>Acquisition, ownership and restructure advice</span>
+          <span>Income tax, CGT, GST and state tax</span>
+          <span>Written advice, findings and ruling support</span>
+        </div>
+      </section>
+
+      <section class="section alt capital-gains-audience-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Who this is for</p>
+          <h2>Property tax advice for complex ownership and transaction decisions.</h2>
+          <p>Built for property owners who need clear tax guidance before buying, holding, developing, selling, transferring or restructuring property.</p>
+        </div>
+        <div class="wrap property-audience-grid">
+          {capitalGainsAudiences.map((item, index) => (
+            <article class="card property-audience-card">
+              <div class="icon-badge" aria-hidden="true">
+                <span>
+                  <img src={capitalGainsAudienceIcons[index]} width="40" height="40" alt="" loading="lazy" decoding="async" />
+                </span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section property-problems-section property-accountants-problems-section">
+        <div class="wrap split">
+          <div class="property-inline-image property-accountants-problem-image">
+            <img src="/images/references/cgt/CGT image 2.webp" width="1200" height="960" alt="Property tax advisory documents, transaction records and written tax advice workpapers" loading="lazy" decoding="async" />
+          </div>
+          <div class="editorial-copy">
+            <p class="eyebrow">Common property tax advisory problems</p>
+            <h2>Property decisions get harder when tax advice comes too late.</h2>
+            <p>Property tax outcomes depend on structure, timing, ownership, records, GST, margin scheme, development facts and transaction detail. Infinity22 helps bring the tax issues into view early.</p>
+            <ul class="list property-problem-card-list">
+              {capitalGainsProblems.map((problem) => <li>{problem}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt property-review-section">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">What Infinity22 reviews</p>
+            <h2>A property tax advisory review built around the decision.</h2>
+            <p>We review ownership, acquisition context, income tax, holding costs, CGT, GST, margin scheme, development or subdivision facts, state tax issues and ruling support.</p>
+          </div>
+          <div class="property-review-grid">
+            {capitalGainsReviewAreas.map((area) => (
+              <article class="card">
+                <h3>{area}</h3>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt process-flow capital-gains-outcomes-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Property tax advisory process</p>
+          <h2>Tax clarity before the property decision is locked in.</h2>
+        </div>
+        <div class="wrap process-track">
+          {capitalGainsOutcomeSteps.map(([number, heading, text]) => (
+            <article>
+              <div class="process-badge" aria-hidden="true">
+                <span>{number}</span>
+                {number === '01' && <img src="/images/references/cgt/pre-sale tax visibility.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '02' && <img src="/images/references/cgt/cleaner cost base support.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '03' && <img src="/images/references/cgt/better timing decisions.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '04' && <img src="/images/references/cgt/fewer disposal surprises.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+              </div>
+              <h3>{heading}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section alt property-specialist-section property-accountants-specialist-section">
+        <div class="wrap split">
+          <div class="property-accountants-specialist-copy">
+            <p class="eyebrow">When to speak with a specialist accountant</p>
+            <h2>Get property tax advice before transaction choices are fixed.</h2>
+            <p>Property tax outcomes are easier to plan when structure, timing, GST, margin scheme, state tax considerations, development facts and ruling options are reviewed before contracts are final.</p>
+            <a class="button accent" href="/book-consultation/">Book a Property Tax Advisory Call</a>
+          </div>
+          <div class="card property-trigger-card property-accountants-trigger-card">
+            <h3>Property tax moments worth reviewing</h3>
+            <ul class="list property-accountants-trigger-list">
+              {capitalGainsSpecialistTriggers.map((trigger) => <li>{trigger}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section property-faq-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Common questions</p>
+          <h2>Property tax advisory FAQs.</h2>
+        </div>
+        <div class="wrap property-faq-accordion">
+          {capitalGainsTaxFaqs.map((faq) => (
+            <details class="property-faq-item">
+              <summary>
+                <span>{faq.question}</span>
+                <span class="property-faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="section service-showcase-carousel-section" data-services-carousel>
+        <div class="wrap section-intro centered service-showcase-intro">
+          <p class="eyebrow">EXPLORE MORE SERVICES</p>
+          <h2>More specialist accounting services for property investors</h2>
+          <p>Explore related services designed to support property investors with tax planning, bookkeeping, rental property records, development accounting, SMSF property compliance and portfolio-level reporting.</p>
+        </div>
+
+        <div class="service-showcase-shell">
+          <div class="service-showcase-track" role="region" aria-label="Specialist accounting services carousel">
+            {capitalGainsServiceCarouselRenderCards.map((service, renderIndex) => {
+              const realIndex = renderIndex === 0
+                ? capitalGainsServiceCarouselCards.length - 1
+                : renderIndex === capitalGainsServiceCarouselRenderCards.length - 1
+                  ? 0
+                  : renderIndex - 1;
+
+              return (
+                <article class="service-showcase-card" data-real-index={realIndex}>
+                  <div class="service-showcase-image">
+                    <img src={service.image} width={serviceImageDimensions[service.image]?.width} height={serviceImageDimensions[service.image]?.height} alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="service-showcase-content">
+                    <span>{service.shortName}</span>
+                    <h3>{service.name}</h3>
+                    <p>{service.description}</p>
+                    <a href={`/services/${service.slug}/`}>Explore {service.shortName}</a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        <div class="service-showcase-controls" role="group" aria-label="Specialist services carousel controls">
+          <button type="button" class="service-showcase-arrow previous" aria-label="Previous service">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/><path d="M9 12h10"/></svg>
+          </button>
+          <div class="service-showcase-dots" role="group" aria-label="Choose a specialist service">
+            {capitalGainsServiceCarouselCards.map((service, index) => (
+              <button type="button" aria-label={`Show ${service.name}`} data-index={index}></button>
+            ))}
+          </div>
+          <button type="button" class="service-showcase-arrow next" aria-label="Next service">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/><path d="M5 12h10"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="section cta-band">
+        <div class="wrap final-cta">
+          <p class="eyebrow">Property tax advisory</p>
+          <h2>Get tax clarity before buying, holding, developing, selling or restructuring property.</h2>
+          <p>Work with property tax accountants who can review structures, income tax, CGT, GST, margin scheme, state tax considerations, SMSF tax administration, rulings and written tax positions.</p>
+          <a class="button accent" href="/book-consultation/">Book a Property Tax Advisory Call</a>
+        </div>
+      </section>
+    </>
+  ) : isPropertyDevelopmentAccounting ? (
+    <>
+      <section class="section property-service-hero property-accountants-hero">
+        <div class="wrap split property-hero-grid">
+          <div class="property-hero-copy">
+            <p class="eyebrow">{service.keyword}</p>
+            <h1>Property development accounting.</h1>
+            <p class="property-hero-lede">Development accounting for feasibility, project tracking, land acquisition, construction costs, GST, margin scheme review, funding records and profit visibility.</p>
+            <p>Infinity22 helps property developers keep project numbers, entity records, finance, GST and margin scheme considerations connected across each stage.</p>
+            <div class="property-hero-actions">
+              <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+            </div>
+          </div>
+          <aside class="property-hero-panel property-accountants-hero-panel" aria-label="Property development accounting outcomes">
+            <img src="/images/references/homepage/property-development.webp" width="516" height="384" alt="Property development accounting records, feasibility numbers and project reporting" loading="eager" decoding="async" />
+            <div class="property-proof-card property-accountants-proof-card">
+              <p class="eyebrow">Development outcomes</p>
+              <ul class="list">
+                {service.outcomes.map((outcome) => <li>{outcome}</li>)}
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <div class="wrap property-trust-strip property-accountants-trust-strip" role="group" aria-label="Property development accounting focus areas">
+          <span>Feasibility tracking</span>
+          <span>Development costs</span>
+          <span>GST and margin scheme</span>
+          <span>Profit forecasting</span>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Who this is for</p>
+          <h2>Accounting support for projects where timing, tax and margin matter.</h2>
+          <p>Built for developers who need project-level visibility before land acquisition, construction, funding, pre-sales or settlement decisions are locked in.</p>
+        </div>
+        <div class="wrap property-audience-grid">
+          {developmentAudiences.map((item, index) => (
+            <article class="card property-audience-card">
+              <div class="icon-badge" aria-hidden="true">
+                <span>
+                  {index === 0 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M4 21V7.5A2.5 2.5 0 0 1 6.5 5H17.5A2.5 2.5 0 0 1 20 7.5V21" />
+                      <path d="M8 9h2" />
+                      <path d="M14 9h2" />
+                      <path d="M8 13h2" />
+                      <path d="M14 13h2" />
+                      <path d="M10 21v-4h4v4" />
+                    </svg>
+                  )}
+                  {index === 1 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M4 20V6h6v14" />
+                      <path d="M14 20V4h6v16" />
+                      <path d="M2 20h20" />
+                      <path d="M7 9h.1" />
+                      <path d="M7 13h.1" />
+                      <path d="M17 8h.1" />
+                      <path d="M17 12h.1" />
+                    </svg>
+                  )}
+                  {index === 2 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M4 21h16" />
+                      <path d="M7 21V8h9" />
+                      <path d="M7 8l5-5 5 5" />
+                      <path d="M16 8v5l3 2" />
+                      <path d="M10 21v-5h4v5" />
+                    </svg>
+                  )}
+                </span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section property-problems-section property-accountants-problems-section">
+        <div class="wrap split">
+          <div class="property-inline-image property-accountants-problem-image">
+            <img src="/images/references/property dev/common dev problems.webp" width="1200" height="900" alt="Property development project feasibility, cost tracking, GST and profit reporting review" loading="lazy" decoding="async" />
+          </div>
+          <div class="editorial-copy">
+            <p class="eyebrow">Common development accounting problems</p>
+            <h2>Development projects become riskier when the numbers lag behind the site.</h2>
+            <p>Property development accounting needs to connect feasibility, funding, GST, margin scheme, construction costs, progress claims, pre-sales, entity records and tax planning before settlement options narrow.</p>
+            <ul class="list property-problem-card-list">
+              {developmentProblems.map((problem) => <li>{problem}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt property-review-section">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">What Infinity22 reviews</p>
+            <h2>A development accounting review built around project margin.</h2>
+            <p>We review the project records that shape feasibility, land acquisition, construction costs, funding, GST, margin scheme position, tax treatment, settlements and reporting.</p>
+          </div>
+          <div class="property-review-grid">
+            {developmentReviewAreas.map((area) => (
+              <article class="card">
+                <h3>{area}</h3>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt process-flow development-outcomes-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Development accounting outcomes</p>
+          <h2>Clearer project numbers before the next development decision.</h2>
+        </div>
+        <div class="wrap process-track">
+          {developmentOutcomeSteps.map(([number, heading, text]) => (
+            <article>
+              <div class="process-badge" aria-hidden="true">
+                <span>{number}</span>
+                {number === '01' && <img src="/images/references/property dev/cleaner project cost.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '02' && <img src="/images/references/property dev/better GST.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '03' && <img src="/images/references/property dev/stronger cash-flow.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '04' && <img src="/images/references/property dev/cleaner profit forecasting.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+              </div>
+              <h3>{heading}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section alt property-specialist-section property-accountants-specialist-section">
+        <div class="wrap split">
+          <div class="property-accountants-specialist-copy">
+            <p class="eyebrow">When to speak with a specialist accountant</p>
+            <h2>Get the project accounting right before the next commitment.</h2>
+            <p>Development accounting decisions are easier to improve before land acquisition, construction, progress claims, funding, GST, margin scheme, pre-sale and settlement choices are fixed.</p>
+            <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+          </div>
+          <div class="card property-trigger-card property-accountants-trigger-card">
+            <h3>Development moments worth reviewing</h3>
+            <ul class="list property-accountants-trigger-list">
+              {developmentSpecialistTriggers.map((trigger) => <li>{trigger}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section property-faq-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Common questions</p>
+          <h2>Property development accounting FAQs.</h2>
+        </div>
+        <div class="wrap property-faq-accordion">
+          {developmentAccountingFaqs.map((faq) => (
+            <details class="property-faq-item">
+              <summary>
+                <span>{faq.question}</span>
+                <span class="property-faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="section service-showcase-carousel-section" data-services-carousel>
+        <div class="wrap section-intro centered service-showcase-intro">
+          <p class="eyebrow">EXPLORE MORE SERVICES</p>
+          <h2>More specialist accounting services for property investors</h2>
+          <p>Explore related services designed to support property investors with tax planning, bookkeeping, CGT, rental property records, SMSF property compliance and portfolio-level reporting.</p>
+        </div>
+
+        <div class="service-showcase-shell">
+          <div class="service-showcase-track" role="region" aria-label="Specialist accounting services carousel">
+            {developmentServiceCarouselRenderCards.map((service, renderIndex) => {
+              const realIndex = renderIndex === 0
+                ? developmentServiceCarouselCards.length - 1
+                : renderIndex === developmentServiceCarouselRenderCards.length - 1
+                  ? 0
+                  : renderIndex - 1;
+
+              return (
+                <article class="service-showcase-card" data-real-index={realIndex}>
+                  <div class="service-showcase-image">
+                    <img src={service.image} width={serviceImageDimensions[service.image]?.width} height={serviceImageDimensions[service.image]?.height} alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="service-showcase-content">
+                    <span>{service.shortName}</span>
+                    <h3>{service.name}</h3>
+                    <p>{service.description}</p>
+                    <a href={`/services/${service.slug}/`}>Explore {service.shortName}</a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        <div class="service-showcase-controls" role="group" aria-label="Specialist services carousel controls">
+          <button type="button" class="service-showcase-arrow previous" aria-label="Previous service">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/><path d="M9 12h10"/></svg>
+          </button>
+          <div class="service-showcase-dots" role="group" aria-label="Choose a specialist service">
+            {developmentServiceCarouselCards.map((service, index) => (
+              <button type="button" aria-label={`Show ${service.name}`} data-index={index}></button>
+            ))}
+          </div>
+          <button type="button" class="service-showcase-arrow next" aria-label="Next service">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/><path d="M5 12h10"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="section cta-band">
+        <div class="wrap final-cta">
+          <p class="eyebrow">Property development accounting</p>
+          <h2>Get project numbers, GST, margin scheme and tax visibility before the next development decision.</h2>
+          <p>Work with property development accountants who understand feasibility, land acquisition, construction costs, progress claims, funding records, GST, margin scheme, pre-sales and settlements.</p>
+          <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+        </div>
+      </section>
+    </>
+  ) : isSmsfPropertyAccounting ? (
+    <>
+      <section class="section property-service-hero property-accountants-hero">
+        <div class="wrap split property-hero-grid">
+          <div class="property-hero-copy">
+            <p class="eyebrow">{service.keyword}</p>
+            <h1>SMSF property accounting.</h1>
+            <p class="property-hero-lede">SMSF property accounting for rental income, expenses, LRBA loan records, fund compliance, annual statements, ATO reporting and audit-ready documentation.</p>
+            <p>Infinity22 helps SMSF trustees keep property ownership records, rental activity, loan support, trustee decisions and year-end workpapers organised before lodgement and audit review.</p>
+            <div class="property-hero-actions">
+              <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+            </div>
+          </div>
+          <aside class="property-hero-panel property-accountants-hero-panel" aria-label="SMSF property accounting outcomes">
+            <img src="/images/references/homepage/smsf-property.webp" width="1100" height="734" alt="SMSF property accounting records, LRBA documents and audit workpapers" loading="eager" decoding="async" />
+            <div class="property-proof-card property-accountants-proof-card">
+              <p class="eyebrow">SMSF property outcomes</p>
+              <ul class="list">
+                {service.outcomes.map((outcome) => <li>{outcome}</li>)}
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <div class="wrap property-trust-strip property-accountants-trust-strip" role="group" aria-label="SMSF property accounting focus areas">
+          <span>Audit-ready records</span>
+          <span>LRBA loan support</span>
+          <span>SMSF rental income</span>
+          <span>ATO reporting</span>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Who this is for</p>
+          <h2>SMSF property accounting for trustees who need compliance-ready records.</h2>
+          <p>Built for funds holding property where rental records, expenses, loan support, trustee decisions and audit documentation need careful year-end preparation.</p>
+        </div>
+        <div class="wrap property-audience-grid">
+          {smsfAudiences.map((item, index) => (
+            <article class="card property-audience-card">
+              <div class="icon-badge" aria-hidden="true">
+                <span>
+                  {index === 0 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 21s7-3.6 7-10V5l-7-3-7 3v6c0 6.4 7 10 7 10Z" />
+                      <path d="m9.5 12 1.7 1.7 3.6-4" />
+                    </svg>
+                  )}
+                  {index === 1 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="m3 10.8 9-7.2 9 7.2" />
+                      <path d="M5 9.6V20h14V9.6" />
+                      <path d="M9.5 20v-6h5v6" />
+                    </svg>
+                  )}
+                  {index === 2 && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M6 4h12v16H6z" />
+                      <path d="M9 8h6" />
+                      <path d="M9 12h6" />
+                      <path d="M9 16h3" />
+                    </svg>
+                  )}
+                </span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section property-problems-section property-accountants-problems-section">
+        <div class="wrap split">
+          <div class="property-inline-image property-accountants-problem-image">
+            <img src="/images/references/SMSF/smsf image.webp" width="1200" height="875" alt="SMSF property accounting workpapers, rental records, loan interest and audit documentation" loading="lazy" decoding="async" />
+          </div>
+          <div class="editorial-copy">
+            <p class="eyebrow">Common SMSF property accounting problems</p>
+            <h2>SMSF property records need more than a rental schedule.</h2>
+            <p>Property ownership inside super brings additional rental income, expense, loan, related-party, fund compliance and audit considerations. Infinity22 helps trustees organise the accounting support behind SMSF rental properties before year-end review becomes compressed.</p>
+            <ul class="list property-problem-card-list">
+              {smsfProblems.map((problem) => <li>{problem}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt property-review-section">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">What Infinity22 reviews</p>
+            <h2>An SMSF property review built around audit-ready documentation.</h2>
+            <p>We review the accounting records behind SMSF property ownership, rental income, expenses, LRBA loans, related-party rules, annual financial statements and year-end reporting so trustees have clearer compliance support before audit review.</p>
+          </div>
+          <div class="property-review-grid">
+            {smsfReviewAreas.map((area) => (
+              <article class="card">
+                <h3>{area}</h3>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt process-flow smsf-outcomes-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">SMSF property accounting outcomes</p>
+          <h2>Cleaner fund records before year-end and audit review.</h2>
+        </div>
+        <div class="wrap process-track">
+          {smsfOutcomeSteps.map(([number, heading, text]) => (
+            <article>
+              <div class="process-badge" aria-hidden="true">
+                <span>{number}</span>
+                {number === '01' && <img src="/images/references/SMSF/property records.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '02' && <img src="/images/references/SMSF/cleaner rba.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '03' && <img src="/images/references/SMSF/better fund reporting.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+                {number === '04' && <img src="/images/references/SMSF/stronger compliance.png" alt="" loading="lazy" decoding="async" width="256" height="256" />}
+              </div>
+              <h3>{heading}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section alt property-specialist-section property-accountants-specialist-section">
+        <div class="wrap split">
+          <div class="property-accountants-specialist-copy">
+            <p class="eyebrow">When to speak with a specialist accountant</p>
+            <h2>Organise SMSF property records before year-end pressure builds.</h2>
+            <p>SMSF property accounting is easier to support when rental income, expenses, LRBA loan records, related-party risks, ATO reporting inputs and audit workpapers are reviewed before deadlines are close.</p>
+            <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+          </div>
+          <div class="card property-trigger-card property-accountants-trigger-card">
+            <h3>SMSF property moments worth reviewing</h3>
+            <ul class="list property-accountants-trigger-list">
+              {smsfSpecialistTriggers.map((trigger) => <li>{trigger}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section property-faq-section">
+        <div class="wrap section-intro centered">
+          <p class="eyebrow">Common questions</p>
+          <h2>SMSF property accounting FAQs.</h2>
+        </div>
+        <div class="wrap property-faq-accordion">
+          {smsfPropertyAccountingFaqs.map((faq) => (
+            <details class="property-faq-item">
+              <summary>
+                <span>{faq.question}</span>
+                <span class="property-faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="section service-showcase-carousel-section" data-services-carousel>
+        <div class="wrap section-intro centered service-showcase-intro">
+          <p class="eyebrow">EXPLORE MORE SERVICES</p>
+          <h2>More specialist accounting services for property investors</h2>
+          <p>Explore related services designed to support property investors with tax planning, bookkeeping, CGT, rental property records, development accounting and portfolio-level reporting.</p>
+        </div>
+
+        <div class="service-showcase-shell">
+          <div class="service-showcase-track" role="region" aria-label="Specialist accounting services carousel">
+            {smsfServiceCarouselRenderCards.map((service, renderIndex) => {
+              const realIndex = renderIndex === 0
+                ? smsfServiceCarouselCards.length - 1
+                : renderIndex === smsfServiceCarouselRenderCards.length - 1
+                  ? 0
+                  : renderIndex - 1;
+
+              return (
+                <article class="service-showcase-card" data-real-index={realIndex}>
+                  <div class="service-showcase-image">
+                    <img src={service.image} width={serviceImageDimensions[service.image]?.width} height={serviceImageDimensions[service.image]?.height} alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="service-showcase-content">
+                    <span>{service.shortName}</span>
+                    <h3>{service.name}</h3>
+                    <p>{service.description}</p>
+                    <a href={`/services/${service.slug}/`}>Explore {service.shortName}</a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        <div class="service-showcase-controls" role="group" aria-label="Specialist services carousel controls">
+          <button type="button" class="service-showcase-arrow previous" aria-label="Previous service">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/><path d="M9 12h10"/></svg>
+          </button>
+          <div class="service-showcase-dots" role="group" aria-label="Choose a specialist service">
+            {smsfServiceCarouselCards.map((service, index) => (
+              <button type="button" aria-label={`Show ${service.name}`} data-index={index}></button>
+            ))}
+          </div>
+          <button type="button" class="service-showcase-arrow next" aria-label="Next service">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/><path d="M5 12h10"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="section cta-band">
+        <div class="wrap final-cta">
+          <p class="eyebrow">SMSF property accounting</p>
+          <h2>Get SMSF property records, LRBA support and audit-ready documentation prepared before year end.</h2>
+          <p>Work with property accountants who understand SMSF rental income, expenses, LRBA loan records, related-party rules, annual SMSF financial statements, ATO reporting, trustee decision support and compliance-focused workpapers.</p>
+          <a class="button accent" href="/book-consultation/">Book a Strategy Call</a>
+        </div>
+      </section>
+    </>
+  ) : (
+    <>
+      <section class="section">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">{service.keyword}</p>
+            <h1>{service.name}</h1>
+            <p>{service.intro}</p>
+            <p>{service.proof}</p>
+            <p>
+              <a class="button" href="/book-consultation/">Book a Strategy Call</a>
+              <a class="button secondary" href="/brisbane/">Brisbane service area</a>
+            </p>
+          </div>
+          <aside class="card">
+            <h2>Outcomes</h2>
+            <ul class="list">
+              {service.outcomes.map((outcome) => <li>{outcome}</li>)}
+            </ul>
+          </aside>
+        </div>
+      </section>
+      <section class="section alt">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">Local intent</p>
+            <h2>{service.shortName} for Brisbane property portfolios.</h2>
+            <p>{brisbane.localAngle}</p>
+            <p>We connect this service back to rental income, ownership structures, cash-flow reporting and investor tax decisions across Brisbane suburbs including {brisbane.suburbs.slice(0, 5).join(', ')}.</p>
+          </div>
+          <div class="card">
+            <h2>Common questions</h2>
+            {faqs.map((faq) => (
+              <>
+                <h3>{faq.question}</h3>
+                <p>{faq.answer}</p>
+              </>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+  <script>
+    const serviceShowcaseCarousels = Array.from(document.querySelectorAll('.service-showcase-carousel-section'));
+
+    serviceShowcaseCarousels.forEach((carousel) => {
+      const track = carousel.querySelector('.service-showcase-track');
+      const shell = carousel.querySelector('.service-showcase-shell');
+      const cards = Array.from(carousel.querySelectorAll('.service-showcase-card'));
+      const dots = Array.from(carousel.querySelectorAll('.service-showcase-dots button'));
+      const previous = carousel.querySelector('.service-showcase-arrow.previous');
+      const next = carousel.querySelector('.service-showcase-arrow.next');
+      const mobileQuery = window.matchMedia('(max-width: 900px)');
+      const realCount = dots.length;
+      let activeIndex = 0;
+
+      if (!track || !shell || !cards.length || !realCount) return;
+
+      const getGap = () => {
+        const styles = window.getComputedStyle(track);
+        const gap = Number.parseFloat(styles.gap);
+        return Number.isFinite(gap) ? gap : 0;
+      };
+
+      const getStep = () => {
+        const firstCard = cards[0];
+        if (!firstCard) return 0;
+        return firstCard.getBoundingClientRect().width + getGap();
+      };
+
+      const getCenteredOffset = () => {
+        const firstCard = cards[0];
+        if (!firstCard) return 0;
+        return Math.max((shell.getBoundingClientRect().width - firstCard.getBoundingClientRect().width) / 2, 0);
+      };
+
+      const getMobileCard = () => cards.find((card) => {
+        const isClone = cards.indexOf(card) === 0 || cards.indexOf(card) === cards.length - 1;
+        return Number(card.dataset.realIndex || 0) === activeIndex && !isClone;
+      });
+
+      const scrollMobileCardIntoView = (options = {}) => {
+        const card = getMobileCard();
+        if (!card) return;
+        const shellRect = shell.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+        const offset = cardRect.left - shellRect.left + shell.scrollLeft - ((shellRect.width - cardRect.width) / 2);
+
+        shell.scrollTo({
+          left: Math.max(offset, 0),
+          behavior: options.instant ? 'auto' : 'smooth'
+        });
+      };
+
+      const setActiveService = (index, options = {}) => {
+        activeIndex = (index + realCount) % realCount;
+
+        cards.forEach((card) => {
+          card.classList.toggle('is-active', Number(card.dataset.realIndex || 0) === activeIndex);
+        });
+
+        dots.forEach((dot, dotIndex) => {
+          dot.classList.toggle('is-active', dotIndex === activeIndex);
+        });
+
+        if (mobileQuery.matches) {
+          track.style.transform = '';
+          scrollMobileCardIntoView(options);
+          return;
+        }
+
+        const renderIndex = activeIndex + 1;
+        track.style.transform = `translate3d(${getCenteredOffset() - renderIndex * getStep()}px, 0, 0)`;
+      };
+
+      previous?.addEventListener('click', () => setActiveService(activeIndex - 1));
+      next?.addEventListener('click', () => setActiveService(activeIndex + 1));
+
+      dots.forEach((dot, dotIndex) => {
+        dot.addEventListener('click', () => setActiveService(Number(dot.dataset.index || dotIndex)));
+      });
+
+      mobileQuery.addEventListener('change', () => setActiveService(activeIndex, { instant: true }));
+      window.addEventListener('resize', () => {
+        setActiveService(activeIndex, { instant: true });
+      });
+
+      setActiveService(0, { instant: true });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .property-service-hero {
+    padding-block: clamp(5.75rem, 10vw, 9.75rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .property-hero-grid {
+    align-items: start;
+  }
+
+  .property-hero-copy h1 {
+    font-size: clamp(2.85rem, 5.35vw, 5.15rem);
+  }
+
+  .property-hero-lede {
+    color: var(--ink);
+    font-size: clamp(1.12rem, 1.8vw, 1.42rem);
+    font-weight: 800;
+    line-height: 1.5;
+  }
+
+  .property-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .85rem;
+    margin-top: 1.8rem;
+  }
+
+  .property-hero-panel,
+  .property-inline-image {
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+  }
+
+  .property-hero-panel {
+    display: grid;
+    background: white;
+  }
+
+  .property-hero-panel img,
+  .property-inline-image img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .property-hero-panel img {
+    min-height: clamp(19rem, 27vw, 25rem);
+    object-position: center 38%;
+  }
+
+  .property-proof-card {
+    padding: clamp(1.25rem, 3vw, 1.65rem);
+  }
+
+  .property-accountants-hero .property-hero-grid {
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .property-accountants-hero .property-hero-copy {
+    max-width: 42rem;
+  }
+
+  .property-accountants-hero-panel {
+    position: relative;
+    border: 1px solid rgba(31,111,235,.13);
+    background:
+      linear-gradient(145deg, rgba(255,255,255,.95), rgba(244,248,255,.9));
+    box-shadow: 0 26px 70px rgba(15, 23, 42, .13);
+  }
+
+  .property-accountants-hero-panel img {
+    min-height: clamp(20rem, 29vw, 27rem);
+    object-position: center 52%;
+  }
+
+  .rental-tax-hero-panel img {
+    height: clamp(20rem, 29vw, 27rem);
+    min-height: 0;
+    object-position: center 50%;
+  }
+
+  .property-accountants-proof-card {
+    margin: clamp(.75rem, 1.5vw, 1rem);
+    padding: clamp(1.15rem, 2.4vw, 1.5rem);
+    border: 1px solid rgba(31,111,235,.12);
+    border-radius: 8px;
+    background:
+      linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.72));
+    box-shadow: 0 14px 34px rgba(15, 23, 42, .08);
+  }
+
+  .property-accountants-proof-card .eyebrow {
+    margin-bottom: .95rem;
+  }
+
+  .property-accountants-proof-card .list {
+    display: grid;
+    gap: .78rem;
+    margin: 0;
+    padding: 0 0 0 1rem;
+    border-left: 2px solid rgba(31,111,235,.24);
+    list-style: none;
+  }
+
+  .property-accountants-proof-card .list li {
+    padding-left: .8rem;
+    color: #334155;
+    font-size: .98rem;
+    line-height: 1.5;
+  }
+
+  .property-trust-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .85rem;
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .property-trust-strip span {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    min-height: 4rem;
+    padding: .85rem 1rem;
+    border: 1px solid rgba(31,111,235,.14);
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(255,255,255,.98), rgba(244,248,247,.94));
+    color: var(--ink);
+    font-weight: 900;
+    box-shadow: var(--soft-shadow);
+  }
+
+  .property-trust-strip span::before {
+    content: "\2713";
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: 50%;
+    background: rgba(31,111,235,.08);
+    color: var(--blue);
+    font-size: .9rem;
+    line-height: 1;
+  }
+
+  .property-accountants-trust-strip {
+    gap: clamp(.75rem, 1.4vw, 1rem);
+    margin-top: clamp(2.25rem, 4.8vw, 3.25rem);
+  }
+
+  .property-accountants-trust-strip span {
+    min-height: 3.75rem;
+    padding: .85rem 1.05rem;
+    border-color: rgba(31,111,235,.12);
+    background:
+      linear-gradient(145deg, rgba(255,255,255,.98), rgba(248,251,255,.94));
+    box-shadow: 0 12px 28px rgba(15, 23, 42, .065);
+  }
+
+  .property-accountants-trust-strip span::before {
+    width: 1.42rem;
+    height: 1.42rem;
+    background: rgba(31,111,235,.1);
+    font-size: .82rem;
+  }
+
+  .property-tax-advisory-trust-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+  }
+
+  .property-tax-advisory-trust-strip span {
+    justify-content: center;
+    padding-inline: 1.1rem;
+    font-size: .94rem;
+    white-space: nowrap;
+  }
+
+  .property-audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .property-audience-grid .card {
+    min-height: 17rem;
+  }
+
+  .property-audience-card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    padding: calc(clamp(1.55rem, 3vw, 2rem) + 3.8rem) clamp(1.55rem, 3vw, 2rem) clamp(1.55rem, 3vw, 2rem);
+    border-color: rgba(229, 231, 235, .95);
+    text-align: center;
+    overflow: visible;
+    box-shadow: 0 18px 45px rgba(16, 24, 39, .07);
+  }
+
+  .property-audience-card .icon-badge {
+    position: absolute;
+    top: -36px;
+    left: 50%;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 9999px;
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .08), 0 1px 0 rgba(255, 255, 255, .9) inset;
+    transform: translateX(-50%);
+  }
+
+  .property-audience-card .icon-badge span {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, rgba(31, 111, 235, .08), rgba(106, 167, 255, .12));
+  }
+
+  .property-audience-card .icon-badge svg {
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .capital-gains-audience-section .property-audience-card .icon-badge img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    object-position: center;
+    opacity: 1;
+  }
+
+  .property-audience-card h3 {
+    width: 100%;
+    margin-bottom: .85rem;
+  }
+
+  .property-audience-card p {
+    margin-bottom: 0;
+  }
+
+  .property-inline-image img {
+    min-height: clamp(25rem, 38vw, 34rem);
+    object-position: center;
+  }
+
+  .property-accountants-problems-section .split {
+    align-items: stretch;
+  }
+
+  .property-accountants-problem-image {
+    height: 100%;
+    min-height: clamp(31rem, 42vw, 39rem);
+    border: 1px solid rgba(31,111,235,.1);
+    box-shadow: 0 24px 62px rgba(15, 23, 42, .12);
+  }
+
+  .property-accountants-problem-image img {
+    display: block;
+    height: 100%;
+    min-height: inherit;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .property-problem-card-list {
+    display: grid;
+    gap: .82rem;
+    margin-top: clamp(1.15rem, 2.4vw, 1.55rem);
+    padding: 0;
+    list-style: none;
+  }
+
+  .property-problem-card-list li {
+    position: relative;
+    min-height: 4.4rem;
+    padding: 1rem 1.05rem 1rem 3.35rem;
+    border: 1px solid rgba(15, 23, 42, .08);
+    border-left: 3px solid rgba(31,111,235,.42);
+    border-radius: 8px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.98), rgba(248,251,255,.94));
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
+    color: #26364a;
+    font-weight: 750;
+    line-height: 1.45;
+  }
+
+  .property-problem-card-list li::before {
+    content: "!";
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border: 1px solid rgba(31,111,235,.22);
+    border-radius: 999px;
+    background: rgba(31,111,235,.08);
+    color: var(--blue);
+    font-size: .88rem;
+    font-weight: 950;
+    line-height: 1;
+  }
+
+  .property-review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .property-review-grid .card {
+    display: grid;
+    align-content: center;
+    min-height: 9rem;
+  }
+
+  .property-review-grid h3 {
+    margin-bottom: 0;
+    font-size: clamp(1.1rem, 1.35vw, 1.25rem);
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+
+  .tax-outcomes-section .process-badge img {
+    width: clamp(2.65rem, 3.5vw, 3.35rem);
+    height: clamp(2.65rem, 3.5vw, 3.35rem);
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 0 10px rgba(60, 160, 255, .28));
+  }
+
+  .bookkeeping-outcomes-section .process-badge img {
+    width: clamp(2.75rem, 3.62vw, 3.55rem);
+    height: clamp(2.75rem, 3.62vw, 3.55rem);
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 0 10px rgba(60, 160, 255, .28));
+  }
+
+  .rental-tax-outcomes-section .process-badge img {
+    width: clamp(2.65rem, 3.5vw, 3.35rem);
+    height: clamp(2.65rem, 3.5vw, 3.35rem);
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 0 10px rgba(60, 160, 255, .28));
+  }
+
+  .capital-gains-outcomes-section .process-badge img {
+    width: clamp(2.35rem, 3.1vw, 3rem);
+    height: clamp(2.35rem, 3.1vw, 3rem);
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 0 10px rgba(60, 160, 255, .28));
+  }
+
+  .development-outcomes-section .process-badge img {
+    width: clamp(2.7rem, 3.565vw, 3.45rem);
+    height: clamp(2.7rem, 3.565vw, 3.45rem);
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 0 10px rgba(60, 160, 255, .28));
+  }
+
+  .smsf-outcomes-section .process-badge img {
+    width: clamp(2.7rem, 3.565vw, 3.45rem);
+    height: clamp(2.7rem, 3.565vw, 3.45rem);
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 0 10px rgba(60, 160, 255, .28));
+  }
+
+  .property-local-panel {
+    padding-block: clamp(4.5rem, 8vw, 7rem);
+  }
+
+  .property-local-panel .location-grid {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+  }
+
+  .property-local-panel .location-card {
+    padding: clamp(2rem, 4.5vw, 3.35rem);
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,.035));
+    box-shadow: 0 22px 70px rgba(0,0,0,.18);
+  }
+
+  .property-local-panel .location-card h2 {
+    max-width: 18ch;
+    font-size: clamp(2rem, 3.35vw, 3.25rem);
+    line-height: 1.05;
+  }
+
+  .property-local-panel .location-card > p:not(.eyebrow) {
+    max-width: 43rem;
+    font-size: clamp(1rem, 1.15vw, 1.08rem);
+    line-height: 1.72;
+  }
+
+  .property-local-panel .location-meta {
+    margin-block: 1.55rem 1.8rem;
+  }
+
+  .property-local-panel .location-visual {
+    align-self: stretch;
+    border-color: rgba(255,255,255,.18);
+    background: rgba(255,255,255,.06);
+    box-shadow: 0 24px 80px rgba(0,0,0,.22);
+  }
+
+  .property-local-panel .location-visual picture,
+  .property-local-panel .location-visual img {
+    height: 100%;
+  }
+
+  .property-local-panel .location-visual img {
+    min-height: clamp(27rem, 36vw, 33rem);
+    object-fit: cover;
+  }
+
+  .property-trigger-card {
+    padding: clamp(1.25rem, 3vw, 1.7rem);
+  }
+
+  .property-trigger-card .list {
+    margin-top: 0;
+  }
+
+  .property-accountants-specialist-section {
+    background:
+      radial-gradient(circle at 12% 18%, rgba(31, 111, 235, .07), transparent 34%),
+      linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  }
+
+  .property-accountants-specialist-section .split {
+    align-items: center;
+    gap: clamp(2rem, 4.5vw, 4rem);
+  }
+
+  .property-accountants-specialist-copy {
+    max-width: 42rem;
+  }
+
+  .property-accountants-specialist-copy h2 {
+    max-width: 17ch;
+    margin-bottom: 1.05rem;
+  }
+
+  .property-accountants-specialist-copy p:not(.eyebrow) {
+    max-width: 36rem;
+    margin-bottom: 1.65rem;
+  }
+
+  .property-accountants-trigger-card {
+    position: relative;
+    padding: clamp(1.35rem, 3vw, 1.85rem);
+    border: 1px solid rgba(31, 111, 235, .13);
+    background:
+      linear-gradient(145deg, rgba(255,255,255,.98), rgba(246,249,255,.95));
+    box-shadow: 0 22px 58px rgba(15, 23, 42, .1);
+    overflow: hidden;
+  }
+
+  .property-accountants-trigger-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue), rgba(106, 167, 255, .45));
+  }
+
+  .property-accountants-trigger-card h3 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.12rem, 1.45vw, 1.28rem);
+    letter-spacing: 0;
+  }
+
+  .property-accountants-trigger-list {
+    display: grid;
+    gap: .78rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .property-accountants-trigger-list li {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    min-height: 4rem;
+    padding: .95rem 1rem .95rem 3.1rem;
+    border: 1px solid rgba(15, 23, 42, .075);
+    border-radius: 8px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.98), rgba(250,252,255,.94));
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .055);
+    color: #26364a;
+    font-weight: 760;
+    line-height: 1.45;
+  }
+
+  .property-accountants-trigger-list li::before {
+    content: "\2713";
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 1px solid rgba(31, 111, 235, .18);
+    border-radius: 999px;
+    background: rgba(31, 111, 235, .08);
+    color: var(--blue);
+    font-size: .78rem;
+    font-weight: 950;
+    line-height: 1;
+  }
+
+  .service-showcase-carousel-section {
+    overflow: hidden;
+    padding-block: clamp(5.25rem, 9vw, 8rem);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(84, 164, 255, .1), transparent 28rem),
+      linear-gradient(180deg, #ffffff 0%, #f8fbff 52%, #ffffff 100%);
+  }
+
+  .service-showcase-intro {
+    max-width: 56rem;
+    margin-bottom: clamp(2.4rem, 5vw, 4rem);
+  }
+
+  .service-showcase-intro h2 {
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+
+  .service-showcase-intro p:not(.eyebrow) {
+    max-width: 49rem;
+    margin-inline: auto;
+  }
+
+  .service-showcase-shell {
+    width: min(100% - 2.5rem, 86rem);
+    margin: 0 auto;
+    overflow: hidden;
+    padding: clamp(.5rem, 1.6vw, 1rem) 0 clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .service-showcase-track {
+    display: flex;
+    align-items: stretch;
+    gap: clamp(1.15rem, 2.2vw, 1.75rem);
+    transition: transform .52s cubic-bezier(.22, 1, .36, 1);
+    will-change: transform;
+  }
+
+  .service-showcase-card {
+    position: relative;
+    display: grid;
+    grid-template-rows: clamp(17rem, 24vw, 22rem) 1fr;
+    flex: 0 0 clamp(24rem, 38vw, 34rem);
+    height: clamp(34rem, 45vw, 42rem);
+    overflow: hidden;
+    border: 1px solid rgba(31, 111, 235, .12);
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 18px 46px rgba(15, 23, 42, .075);
+    opacity: .66;
+    transform: translateY(0);
+    transition: transform .24s ease, opacity .32s ease, box-shadow .32s ease, border-color .32s ease;
+  }
+
+  .service-showcase-card.is-active {
+    opacity: 1;
+    transform: translateY(0);
+    border-color: rgba(31, 111, 235, .22);
+    box-shadow: 0 28px 72px rgba(15, 23, 42, .14);
+  }
+
+  .service-showcase-card:hover,
+  .service-showcase-card:focus-within {
+    transform: translateY(-3px);
+    opacity: 1;
+    box-shadow: 0 30px 78px rgba(15, 23, 42, .16);
+  }
+
+  .service-showcase-card.is-active:hover,
+  .service-showcase-card.is-active:focus-within {
+    transform: translateY(-3px);
+  }
+
+  .service-showcase-image {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: #eaf3fb;
+  }
+
+  .service-showcase-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.02);
+    transition: transform .45s ease;
+  }
+
+  .service-showcase-card:hover .service-showcase-image img,
+  .service-showcase-card:focus-within .service-showcase-image img {
+    transform: scale(1.07);
+  }
+
+  .service-showcase-content {
+    display: grid;
+    gap: .85rem;
+    align-content: start;
+    padding: clamp(1.45rem, 2.8vw, 2.15rem);
+  }
+
+  .service-showcase-content span {
+    color: var(--blue);
+    font-size: .74rem;
+    font-weight: 950;
+    letter-spacing: .13em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .service-showcase-content h3 {
+    max-width: 27rem;
+    margin: 0;
+    color: #071527;
+    font-size: clamp(1.45rem, 2.05vw, 2rem);
+    line-height: 1.12;
+    letter-spacing: 0;
+  }
+
+  .service-showcase-content p {
+    max-width: 29rem;
+    margin: 0;
+    color: #475569;
+    font-size: clamp(.98rem, 1.08vw, 1.07rem);
+    line-height: 1.64;
+  }
+
+  .service-showcase-content a {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    justify-self: start;
+    margin-top: .35rem;
+    color: var(--blue);
+    font-weight: 950;
+    text-decoration: none;
+  }
+
+  .service-showcase-content a::after {
+    content: "";
+    width: .55rem;
+    height: .55rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform .2s ease;
+  }
+
+  .service-showcase-card:hover .service-showcase-content a::after,
+  .service-showcase-card:focus-within .service-showcase-content a::after {
+    transform: translateX(.2rem) rotate(-45deg);
+  }
+
+  .service-showcase-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 2.5vw, 1.6rem);
+    margin-top: clamp(1.2rem, 2.6vw, 2rem);
+  }
+
+  .service-showcase-arrow {
+    display: grid;
+    place-items: center;
+    width: 3.35rem;
+    height: 3.35rem;
+    border: 1px solid rgba(15, 23, 42, .1);
+    border-radius: 999px;
+    color: #071527;
+    background: white;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, .09);
+    cursor: pointer;
+    transition: transform .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+
+  .service-showcase-arrow:hover,
+  .service-showcase-arrow:focus-visible {
+    color: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, .13);
+  }
+
+  .service-showcase-arrow svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .service-showcase-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .62rem;
+  }
+
+  .service-showcase-dots button {
+    width: .56rem;
+    height: .56rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, .34);
+    cursor: pointer;
+    transition: width .2s ease, background .2s ease;
+  }
+
+  .service-showcase-dots button.is-active {
+    width: 1.55rem;
+    background: var(--blue);
+  }
+
+  .property-faq-accordion {
+    display: grid;
+    gap: 1rem;
+    width: min(880px, 100%);
+    max-width: 880px;
+  }
+
+  .property-faq-item {
+    border: 1px solid rgba(16, 24, 39, .08);
+    border-radius: 8px;
+    background:
+      linear-gradient(180deg, #ffffff 0%, #fbfdfc 100%);
+    box-shadow: 0 16px 42px rgba(6, 24, 32, .075);
+    overflow: hidden;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+
+  .property-faq-item:hover,
+  .property-faq-item[open] {
+    border-color: rgba(31, 111, 235, .2);
+    box-shadow: 0 20px 52px rgba(6, 24, 32, .1);
+  }
+
+  .property-faq-item summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2.25rem;
+    gap: 1.25rem;
+    align-items: center;
+    min-height: 4.75rem;
+    padding: 1.05rem clamp(1.2rem, 3vw, 1.65rem);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: clamp(1.05rem, 1.35vw, 1.18rem);
+    font-weight: 900;
+    line-height: 1.3;
+    list-style: none;
+    user-select: none;
+  }
+
+  .property-faq-item summary::marker {
+    content: "";
+  }
+
+  .property-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .property-faq-icon {
+    display: grid;
+    place-items: center;
+    justify-self: end;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid rgba(31, 111, 235, .14);
+    border-radius: 999px;
+    background: rgba(31, 111, 235, .07);
+    color: var(--blue);
+    font-size: 1.2rem;
+    font-weight: 900;
+    line-height: 1;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+  }
+
+  .property-faq-icon::before {
+    content: "+";
+    transform: translateY(-.03em);
+  }
+
+  .property-faq-item[open] .property-faq-icon {
+    border-color: rgba(31, 111, 235, .22);
+    background: rgba(31, 111, 235, .12);
+  }
+
+  .property-faq-item[open] .property-faq-icon::before {
+    content: "\2212";
+  }
+
+  .property-faq-item > p {
+    max-width: 46rem;
+    margin: 0;
+    padding: 0 clamp(1.2rem, 3vw, 1.65rem) 1.35rem;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+
+  .property-faq-item[open] > p {
+    border-top: 1px solid rgba(16, 24, 39, .06);
+    padding-top: 1rem;
+  }
+
+  @media (max-width: 900px) {
+    .property-hero-copy h1 {
+      font-size: clamp(2.5rem, 11.8vw, 4.35rem);
+    }
+
+    .property-hero-actions {
+      display: grid;
+    }
+
+    .property-hero-actions .button {
+      width: 100%;
+    }
+
+    .property-trust-strip,
+    .property-audience-grid,
+    .property-review-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .property-trust-strip span {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .property-tax-advisory-trust-strip span {
+      white-space: normal;
+    }
+
+    .property-inline-image img {
+      min-height: 20rem;
+    }
+
+    .property-accountants-problem-image {
+      min-height: 22rem;
+    }
+
+    .property-accountants-problem-image img {
+      min-height: 22rem;
+    }
+
+    .property-local-panel .location-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .property-local-panel .location-card {
+      padding: clamp(1.5rem, 7vw, 2.25rem);
+    }
+
+    .property-local-panel .location-card h2,
+    .property-local-panel .location-card > p:not(.eyebrow) {
+      max-width: 100%;
+    }
+
+    .property-local-panel .location-card h2 {
+      font-size: clamp(1.85rem, 8vw, 2.75rem);
+    }
+
+    .property-local-panel .location-visual img {
+      min-height: 20rem;
+    }
+
+    .service-showcase-shell {
+      width: min(100% - 1.25rem, 86rem);
+      overflow-x: auto;
+      scroll-padding-inline: .75rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .service-showcase-shell::-webkit-scrollbar {
+      display: none;
+    }
+
+    .service-showcase-track {
+      gap: 1rem;
+      padding-inline: .75rem;
+      transform: none !important;
+    }
+
+    .service-showcase-card {
+      flex-basis: min(82vw, 27rem);
+      height: 32rem;
+      opacity: 1;
+      transform: none;
+      scroll-snap-align: center;
+    }
+
+    .service-showcase-card:first-child,
+    .service-showcase-card:last-child {
+      display: none;
+    }
+
+    .service-showcase-card:hover,
+    .service-showcase-card:focus-within,
+    .service-showcase-card.is-active {
+      transform: none;
+    }
+
+  }
+
+  @media (max-width: 640px) {
+    .service-showcase-carousel-section {
+      padding-block: 4rem 4.75rem;
+    }
+
+    .service-showcase-card {
+      flex-basis: min(86vw, 24rem);
+      height: 30.5rem;
+    }
+
+    .service-showcase-image {
+      min-height: 0;
+    }
+
+    .service-showcase-content {
+      padding: 1.25rem;
+    }
+
+    .service-showcase-controls {
+      gap: .85rem;
+    }
+
+    .service-showcase-dots {
+      gap: 2.2rem;
+    }
+
+    .service-showcase-arrow {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+</style>

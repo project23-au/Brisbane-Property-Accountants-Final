@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { services, url } from '@/data/site';
+import { breadcrumbSchema, localBusinessSchema } from '@/utils/schema';
+
+const title = 'Book a Property Accounting Strategy Call Brisbane | Infinity22';
+const description = 'Book a Brisbane property accounting strategy call for investor tax planning, bookkeeping, rental property accounting, CGT, SMSF or development accounting.';
+const canonical = url('/book-consultation/');
+---
+<BaseLayout title={title} description={description} canonical={canonical} schema={[localBusinessSchema('/book-consultation/'), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Book Consultation', path: '/book-consultation/' }])]}>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Strategy call</p>
+        <h1>Book your property accounting strategy session.</h1>
+        <p>Use this session to clarify tax exposure, bookkeeping gaps, rental records, CGT questions or structure decisions for your Brisbane property portfolio.</p>
+      </div>
+      <form class="card form" name="booking" method="post">
+        <label>Name <input name="name" autocomplete="name" placeholder="Your name" /></label>
+        <label>Email <input name="email" type="email" autocomplete="email" placeholder="Your email address" /></label>
+        <label>Phone <input name="phone" autocomplete="tel" placeholder="Your phone number" /></label>
+        <label>Service focus
+          <select name="service">
+            {services.map((service) => <option value={service.slug}>{service.shortName}</option>)}
+          </select>
+        </label>
+        <label>Portfolio notes <textarea name="message" placeholder="Tell us about your properties, entities or tax question"></textarea></label>
+        <button class="button" type="submit">Book Strategy Call</button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
